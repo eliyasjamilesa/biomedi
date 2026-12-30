@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BioMedi Premium — প্রিমিয়াম নিন</title>
+<meta name="description" content="BioMedi Premium ওয়েবসাইট থেকে নিন, একই অ্যাকাউন্টে অ্যাপে আনলক হয়ে যাবে।" />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root{--lav:#9C8BE8;--dark:#6552B6;--deep:#3F2E7A;--soft:#EDE9FC;--cream:#F8F7F3;--ink:#1E1B2E;--muted:#6B6780;--gold:#F5B942;--green:#1E9E6A;--red:#D64545}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Hind Siliguri',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+  header{padding:18px 0}
+  .logo{font-family:'Sora',sans-serif;font-weight:800;font-size:26px;text-decoration:none;color:var(--ink)}
+  .logo b{color:var(--lav)} .logo span{color:var(--ink)}
+  .hero{text-align:center;padding:34px 0 8px}
+  .hero h1{font-size:clamp(30px,5vw,46px);line-height:1.25}
+  .hero h1 .grad{background:linear-gradient(90deg,var(--lav),var(--dark),var(--deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);max-width:620px;margin:12px auto 0;font-size:17px}
+  .steps{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:26px 0 6px}
+  .step{background:#fff;border:1px solid #E7E3F7;border-radius:999px;padding:7px 16px;font-weight:600;font-size:14px}
+  .step i{font-style:normal;color:var(--dark)}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0}
+  @media(max-width:760px){.plans{grid-template-columns:1fr}}
+  .plan{background:#fff;border:2px solid #E7E3F7;border-radius:20px;padding:26px 22px;text-align:center;cursor:pointer;transition:.15s;position:relative}
+  .plan:hover{border-color:var(--lav)}
+  .plan.sel{border-color:var(--dark);box-shadow:0 12px 30px rgba(101,82,182,.18)}
+  .plan .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--lav),var(--dark));color:#fff;font-size:12px;font-weight:700;padding:3px 14px;border-radius:999px;white-space:nowrap}
+  .plan h3{font-size:19px}
+  .plan .price{font-family:'Sora',sans-serif;font-size:40px;font-weight:800;color:var(--dark);margin:8px 0 2px}
+  .plan .per{color:var(--muted);font-size:14px}
+  .card{background:#fff;border:1px solid #E7E3F7;border-radius:20px;padding:26px;margin:18px 0}
+  .card h2{font-size:21px;margin-bottom:12px}
+  label{display:block;font-weight:600;font-size:14px;margin:14px 0 5px}
+  input,select{width:100%;padding:12px 14px;border:1.5px solid #DDD8F2;border-radius:12px;font-family:inherit;font-size:16px;background:#FBFAFF}
+  input:focus,select:focus{outline:none;border-color:var(--dark)}
+  .btn{display:inline-block;width:100%;padding:14px;border:none;border-radius:14px;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer;background:linear-gradient(90deg,var(--lav),var(--dark),var(--deep));color:#fff;margin-top:18px}
+  .btn:disabled{opacity:.55;cursor:wait}
+  .btn-ghost{background:#fff;color:var(--dark);border:1.5px solid var(--lav)}
+  .msg{border-radius:12px;padding:12px 16px;margin-top:14px;font-weight:600;display:none}
+  .msg.ok{display:block;background:#E6F6EE;color:var(--green)}
+  .msg.err{display:block;background:#FDECEC;color:var(--red)}
+  .msg.info{display:block;background:var(--soft);color:var(--deep)}
+  .paybox{background:var(--soft);border-radius:14px;padding:16px 18px;margin-top:12px}
+  .paybox .num{font-family:'Sora',sans-serif;font-size:24px;font-weight:800;color:var(--deep);letter-spacing:.5px}
+  .copy{border:none;background:var(--dark);color:#fff;border-radius:8px;padding:4px 12px;font-family:inherit;font-weight:700;cursor:pointer;margin-left:8px}
+  .status-chip{display:inline-block;padding:5px 16px;border-radius:999px;font-weight:700;background:var(--soft);color:var(--deep)}
+  .status-chip.paid{background:linear-gradient(90deg,var(--lav),var(--dark),var(--deep));color:#fff}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #EEEAF9}
+  .muted{color:var(--muted);font-size:14px}
+  footer{text-align:center;color:var(--muted);padding:34px 0 44px;font-size:14px}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a class="logo" href="index.html"><b>Bio</b><span>Medi</span></a></header>
+
+  <section class="hero">
+    <h1>BioMedi <span class="grad">Premium</span></h1>
+    <p>ওয়েবসাইট থেকে প্রিমিয়াম নিন, একই অ্যাকাউন্ট দিয়ে অ্যাপে লগইন করলেই প্রিমিয়াম আনলক হয়ে যাবে। আলাদা কিছু করতে হবে না।</p>
+    <div class="steps">
+      <span class="step"><i>১.</i> অ্যাকাউন্টে লগইন</span>
+      <span class="step"><i>২.</i> প্ল্যান বেছে পেমেন্ট</span>
+      <span class="step"><i>৩.</i> Transaction ID দিন</span>
+      <span class="step"><i>৪.</i> অ্যাপে আনলক</span>
+    </div>
+  </section>
+
+  <section class="plans" id="plans"></section>
+
+  <!-- Login -->
+  <section class="card" id="loginCard">
+    <h2>আপনার BioMedi অ্যাকাউন্টে লগইন করুন</h2>
+    <p class="muted">অ্যাপে যে ইমেইল দিয়ে অ্যাকাউন্ট খুলেছেন, সেই একই ইমেইল ব্যবহার করুন।</p>
+    <label>ইমেইল</label>
+    <input id="email" type="email" autocomplete="email" placeholder="you@example.com" />
+    <label>পাসওয়ার্ড</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" />
+    <button class="btn" id="loginBtn">লগইন করুন</button>
+    <button class="btn btn-ghost" id="googleBtn">Google দিয়ে লগইন</button>
+    <div class="msg" id="loginMsg"></div>
+  </section>
+
+  <!-- Account + payment -->
+  <section class="card hidden" id="payCard">
+    <h2>আপনার অ্যাকাউন্ট</h2>
+    <p><span id="userEmail" style="font-weight:700"></span>
+       <button class="copy" id="logoutBtn" style="background:#fff;color:var(--dark);border:1.5px solid var(--lav)">লগআউট</button></p>
+    <p style="margin-top:10px">বর্তমান অবস্থা: <span class="status-chip" id="statusChip">যাচাই হচ্ছে…</span>
+       <span class="muted" id="statusNote"></span></p>
+
+    <h2 style="margin-top:28px">পেমেন্ট করুন</h2>
+    <p>বেছে নেওয়া প্ল্যান: <b id="selPlanName">—</b> · <b id="selPlanPrice">—</b></p>
+    <label>পেমেন্ট মাধ্যম</label>
+    <select id="method">
+      <option value="bkash">বিকাশ (bKash)</option>
+      <option value="nagad">নগদ (Nagad)</option>
+    </select>
+    <div class="paybox" id="payBox"></div>
+
+    <label>যে নম্বর থেকে টাকা পাঠিয়েছেন</label>
+    <input id="sender" inputmode="tel" placeholder="01XXXXXXXXX" />
+    <label>Transaction ID (TrxID)</label>
+    <input id="txn" placeholder="যেমন: 9HX7K2LMNP" style="text-transform:uppercase" />
+    <button class="btn" id="submitBtn">পেমেন্ট জমা দিন</button>
+    <div class="msg" id="payMsg"></div>
+    <p class="muted" style="margin-top:12px">জমা দেওয়ার পর আমরা পেমেন্ট যাচাই করে প্রিমিয়াম চালু করে দেব। চালু হলে অ্যাপ খুললেই (বা অ্যাপ সামনে আনলেই) প্রিমিয়াম দেখতে পাবেন।</p>
+  </section>
+
+  <section class="card hidden" id="ordersCard">
+    <h2>আপনার অর্ডার</h2>
+    <div id="orders"></div>
+  </section>
+
+  <footer>BioMedi — মেডিকেল ভর্তি প্রস্তুতি · কোনো সমস্যা হলে যোগাযোগ: <a href="mailto:eliyasjamilapp01@gmail.com">eliyasjamilapp01@gmail.com</a></footer>
+</div>
+
+<script>
+/* ================= OWNER CONFIG — এখানে বদলালেই হবে =================
+   দাম বদলাতে Supabase Table Editor-এ premium_plans টেবিল বদলান
+   (ওয়েবসাইট নিজে থেকেই নতুন দাম দেখাবে)। নিচের নম্বর দুটোতে
+   নিজের বিকাশ/নগদ নম্বর বসান।                                        */
+const CONFIG = {
+  SUPABASE_URL: 'https://nzuwmxwmvvamuhxxshxg.supabase.co',
+  SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_7hOtwutd8_VT1Pu1RpuL-A_pCYTYohV', // public-safe key
+  BKASH_NUMBER: '01XXXXXXXXX',   // <-- নিজের বিকাশ নম্বর বসান
+  BKASH_TYPE: 'Personal',        // Personal / Agent / Merchant
+  NAGAD_NUMBER: '01XXXXXXXXX',   // <-- নিজের নগদ নম্বর বসান
+  NAGAD_TYPE: 'Personal',
+};
+/* =================================================================== */
+
+const sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_PUBLISHABLE_KEY);
+const $ = (id) => document.getElementById(id);
+const FALLBACK_PLANS = [
+  { id:'1month', name_bn:'১ মাস', days:30, price_bdt:199 },
+  { id:'3month', name_bn:'৩ মাস', days:90, price_bdt:499 },
+  { id:'admission', name_bn:'ভর্তি পরীক্ষা পর্যন্ত', days:365, price_bdt:999 },
+];
+let plans = FALLBACK_PLANS, selected = '3month', user = null;
+
+function showMsg(id, text, kind){ const m=$(id); m.textContent=text; m.className='msg '+kind; }
+function bnDate(iso){ return iso ? new Date(iso).toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'}) : ''; }
+
+async function loadPlans(){
+  try{
+    const { data, error } = await sb.from('premium_plans').select('*').order('sort_order');
+    if(!error && data && data.length) plans = data;
+  }catch(e){/* schema not run yet: fallback prices */}
+  renderPlans();
+}
+function renderPlans(){
+  $('plans').innerHTML = plans.map((p,i)=>`
+    <div class="plan ${p.id===selected?'sel':''}" data-plan="${p.id}">
+      ${i===1?'<span class="tag">সবচেয়ে জনপ্রিয়</span>':''}
+      <h3>${p.name_bn}</h3>
+      <div class="price">৳${Number(p.price_bdt).toLocaleString('bn-BD')}</div>
+      <div class="per">${p.days>=365?'পুরো ভর্তি মৌসুম':p.days+' দিনের প্রিমিয়াম'}</div>
+    </div>`).join('');
+  document.querySelectorAll('.plan').forEach(el=>el.onclick=()=>{selected=el.dataset.plan;renderPlans();renderPay();});
+  renderPay();
+}
+function selPlan(){ return plans.find(p=>p.id===selected) || plans[0]; }
+function renderPay(){
+  const p = selPlan(); if(!p) return;
+  $('selPlanName').textContent = p.name_bn;
+  $('selPlanPrice').textContent = '৳'+Number(p.price_bdt).toLocaleString('bn-BD');
+  const m = $('method').value;
+  const num = m==='bkash' ? CONFIG.BKASH_NUMBER : CONFIG.NAGAD_NUMBER;
+  const type = m==='bkash' ? CONFIG.BKASH_TYPE : CONFIG.NAGAD_TYPE;
+  const name = m==='bkash' ? 'বিকাশ' : 'নগদ';
+  $('payBox').innerHTML = `
+    <p>নিচের ${name} নম্বরে <b>Send Money</b> করুন (${type}):</p>
+    <p style="margin:8px 0"><span class="num">${num}</span>
+      <button class="copy" onclick="navigator.clipboard.writeText('${num}');this.textContent='কপি হয়েছে'">কপি</button></p>
+    <p>পরিমাণ: <b>৳${Number(p.price_bdt).toLocaleString('bn-BD')}</b> · Reference-এ লিখুন: <b>BioMedi</b></p>
+    <p class="muted">টাকা পাঠানোর পর SMS/অ্যাপে পাওয়া Transaction ID-টা নিচে বসান।</p>`;
+}
+$('method').onchange = renderPay;
+
+async function refreshStatus(){
+  const { data, error } = await sb.rpc('my_premium_status');
+  const chip = $('statusChip'), note = $('statusNote');
+  if(error || !data || !data.length){ chip.textContent='ফ্রি প্ল্যান'; return; }
+  const s = data[0];
+  if(s.access_kind==='paid'){ chip.className='status-chip paid'; chip.textContent='✦ Premium';
+    note.textContent = s.expires_at ? 'মেয়াদ: '+bnDate(s.expires_at)+' পর্যন্ত' : 'আজীবন'; }
+  else if(s.access_kind==='trial'){ chip.className='status-chip paid'; chip.textContent='ফ্রি ট্রায়াল চলছে';
+    note.textContent = s.expires_at ? bnDate(s.expires_at)+' পর্যন্ত' : ''; }
+  else if(s.access_kind==='free_campaign'){ chip.className='status-chip paid'; chip.textContent='সবার জন্য ফ্রি চলছে'; note.textContent=''; }
+  else { chip.className='status-chip'; chip.textContent='ফ্রি প্ল্যান'; note.textContent=''; }
+}
+async function loadOrders(){
+  const { data, error } = await sb.from('premium_orders')
+    .select('plan_id,amount_bdt,method,txn_id,status,created_at')
+    .order('created_at',{ascending:false}).limit(10);
+  if(error || !data || !data.length){ $('ordersCard').classList.add('hidden'); return; }
+  $('ordersCard').classList.remove('hidden');
+  const st = {pending:'⏳ যাচাই চলছে',approved:'✅ চালু হয়েছে',rejected:'❌ বাতিল',cancelled:'বাতিল'};
+  $('orders').innerHTML = '<table><tr><th>তারিখ</th><th>প্ল্যান</th><th>টাকা</th><th>TrxID</th><th>অবস্থা</th></tr>'+
+    data.map(o=>`<tr><td>${bnDate(o.created_at)}</td><td>${(plans.find(p=>p.id===o.plan_id)||{}).name_bn||o.plan_id}</td>
+      <td>৳${Number(o.amount_bdt).toLocaleString('bn-BD')}</td><td>${o.txn_id||'—'}</td><td>${st[o.status]||o.status}</td></tr>`).join('')+'</table>';
+}
+async function onUser(u){
+  user = u;
+  $('loginCard').classList.toggle('hidden', !!u);
+  $('payCard').classList.toggle('hidden', !u);
+  if(u){ $('userEmail').textContent = u.email || ''; refreshStatus(); loadOrders(); }
+}
+
+$('loginBtn').onclick = async ()=>{
+  $('loginBtn').disabled = true;
+  const { data, error } = await sb.auth.signInWithPassword({ email:$('email').value.trim(), password:$('password').value });
+  $('loginBtn').disabled = false;
+  if(error){ showMsg('loginMsg','লগইন হয়নি: ইমেইল/পাসওয়ার্ড মিলিয়ে আবার চেষ্টা করুন।','err'); return; }
+  onUser(data.user);
+};
+$('googleBtn').onclick = async ()=>{
+  const { error } = await sb.auth.signInWithOAuth({ provider:'google',
+    options:{ redirectTo: location.origin + location.pathname } });
+  if(error) showMsg('loginMsg','Google লগইন শুরু করা যায়নি, ইমেইল দিয়ে চেষ্টা করুন।','err');
+};
+$('logoutBtn').onclick = async ()=>{ await sb.auth.signOut(); onUser(null); };
+
+$('submitBtn').onclick = async ()=>{
+  const txn = $('txn').value.trim().toUpperCase();
+  const sender = $('sender').value.trim();
+  if(!txn){ showMsg('payMsg','Transaction ID দিন। টাকা পাঠানোর পর SMS-এ TrxID পাবেন।','err'); return; }
+  $('submitBtn').disabled = true;
+  const { error } = await sb.from('premium_orders').insert({
+    user_id: user.id, plan_id: selected, method: $('method').value,
+    txn_id: txn, sender_number: sender,
+  });
+  $('submitBtn').disabled = false;
+  if(error){
+    showMsg('payMsg', /duplicate|unique/i.test(error.message)
+      ? 'এই Transaction ID আগেই জমা দেওয়া হয়েছে।'
+      : 'জমা দেওয়া যায়নি, আবার চেষ্টা করুন। সমস্যা থাকলে ইমেইল করুন।', 'err');
+    return;
+  }
+  $('txn').value=''; $('sender').value='';
+  showMsg('payMsg','ধন্যবাদ! পেমেন্ট যাচাই চলছে। চালু হলে অ্যাপ খুললেই প্রিমিয়াম দেখতে পাবেন।','ok');
+  loadOrders();
+};
+
+loadPlans();
+sb.auth.getSession().then(({data})=>onUser(data.session ? data.session.user : null));
+sb.auth.onAuthStateChange((_e, session)=>onUser(session ? session.user : null));
+</script>
+</body>
+</html>
