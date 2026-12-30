@@ -22,10 +22,6 @@
   .freebox h2{font-size:19px;margin-bottom:8px}
   .freebox ul{list-style:none;display:grid;gap:5px;color:#4b4566}
   .freebox b{color:var(--deep)}
-  .group-title{font-size:20px;margin:30px 0 4px;color:var(--deep)}
-  .group-sub{color:var(--muted);font-size:14px;margin-bottom:6px}
-  .plan ul{list-style:none;margin-top:12px;display:grid;gap:5px;color:#4b4566;font-size:14px;text-align:left}
-  .plan ul li::before{content:"✓ ";color:var(--green);font-weight:800}
   .foot-logo{height:34px;width:auto;margin:0 auto 10px;display:block}
   .hero{text-align:center;padding:34px 0 8px}
   .hero h1{font-size:clamp(30px,5vw,46px);line-height:1.25}
@@ -34,15 +30,56 @@
   .steps{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:26px 0 6px}
   .step{background:#fff;border:1px solid #E7E3F7;border-radius:999px;padding:7px 16px;font-weight:600;font-size:14px}
   .step i{font-style:normal;color:var(--dark)}
-  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0}
-  @media(max-width:760px){.plans{grid-template-columns:1fr}}
-  .plan{background:#fff;border:2px solid #E7E3F7;border-radius:20px;padding:26px 22px;text-align:center;cursor:pointer;transition:.15s;position:relative}
-  .plan:hover{border-color:var(--lav)}
-  .plan.sel{border-color:var(--dark);box-shadow:0 12px 30px rgba(101,82,182,.18)}
-  .plan .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--lav),var(--dark));color:#fff;font-size:12px;font-weight:700;padding:3px 14px;border-radius:999px;white-space:nowrap}
-  .plan h3{font-size:19px}
-  .plan .price{font-family:'Sora',sans-serif;font-size:40px;font-weight:800;color:var(--dark);margin:8px 0 2px}
-  .plan .per{color:var(--muted);font-size:14px}
+
+  /* ---- Premium plans: toggle + swipe cards ---- */
+  .pp-toggle{display:flex;gap:4px;width:fit-content;max-width:100%;margin:30px auto 6px;background:#fff;border:1.5px solid #E7E3F7;border-radius:999px;padding:5px;box-shadow:0 8px 24px rgba(101,82,182,.10)}
+  .pp-toggle button{border:none;background:transparent;font-family:inherit;font-size:16px;font-weight:700;color:var(--muted);padding:10px 22px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:7px;white-space:nowrap;transition:.18s}
+  .pp-toggle button span{font-size:13px;font-weight:600;opacity:.85}
+  .pp-toggle button.on{background:linear-gradient(120deg,var(--lav),var(--dark),var(--deep));color:#fff;box-shadow:0 8px 20px rgba(101,82,182,.35)}
+  .pp-toggle .pp-save{font-style:normal;font-size:12px;font-weight:800;background:#E6F6EE;color:var(--green);padding:2px 9px;border-radius:999px}
+  .pp-toggle button.on .pp-save{background:rgba(255,255,255,.22);color:#fff}
+  .pp-track{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 8px}
+  .pp-card{position:relative;border-radius:26px;padding:30px 20px 22px;text-align:center;border:1.5px solid rgba(101,82,182,.14);box-shadow:0 14px 34px rgba(30,27,46,.08);cursor:pointer;transition:.18s;display:flex;flex-direction:column}
+  .pp-card:hover{transform:translateY(-3px)}
+  .pp-basic{background:linear-gradient(165deg,#F4EFFF 0%,#FFF8F1 46%,#FFD9BE 100%)}
+  .pp-ai{background:linear-gradient(165deg,#F6F2FF 0%,#E7DEFF 52%,#C7B4FF 100%)}
+  .pp-course27{background:linear-gradient(165deg,#F2F8FF 0%,#E1F0FF 52%,#B7DCFF 100%)}
+  .pp-course28{background:linear-gradient(165deg,#F2FCF6 0%,#DFF7E9 52%,#AEE9C8 100%)}
+  .pp-card.sel{border-color:var(--dark);box-shadow:0 0 0 2px var(--dark),0 18px 38px rgba(101,82,182,.24)}
+  .pp-tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(120deg,var(--lav),var(--dark),var(--deep));color:#fff;font-size:12px;font-weight:700;padding:3px 14px;border-radius:999px;white-space:nowrap;z-index:2}
+  .pp-icon{width:58px;height:58px;margin:2px auto 12px;border-radius:20px;background:rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(30,27,46,.08)}
+  .pp-icon svg{width:30px;height:30px}
+  .pp-basic .pp-icon{color:#E07B39}.pp-ai .pp-icon{color:var(--dark)}
+  .pp-course27 .pp-icon{color:#2B7CD3}.pp-course28 .pp-icon{color:#149A5F}
+  .pp-card h3{font-family:'Sora','Hind Siliguri',sans-serif;font-size:21px;line-height:1.3}
+  .pp-sub{color:#5A5478;font-size:13.5px;min-height:40px;margin-top:3px}
+  .pp-price{display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .pp-price s{font-family:'Sora',sans-serif;font-size:19px;font-weight:700;color:#9A94B5;text-decoration-thickness:2px}
+  .pp-price b{font-family:'Sora',sans-serif;font-size:38px;font-weight:800;color:var(--ink);line-height:1.1}
+  .pp-price .pp-per{color:var(--muted);font-size:14px;font-weight:600}
+  .pp-badge{display:inline-block;margin:7px auto 0;background:var(--green);color:#fff;font-size:12.5px;font-weight:800;padding:3px 12px;border-radius:999px}
+  .pp-note{color:#5A5478;font-size:13px;margin-top:6px;min-height:20px}
+  .pp-feats{list-style:none;margin:16px 0 20px;display:grid;gap:9px;text-align:left;font-size:14.5px;color:#37324F}
+  .pp-feats li{display:flex;gap:9px;align-items:flex-start;line-height:1.45}
+  .pp-feats li::before{content:"✓";flex:0 0 19px;width:19px;height:19px;margin-top:1px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .pp-btn{margin-top:auto;width:100%;border:none;border-radius:999px;padding:15px 10px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;background:var(--ink);color:#fff;transition:.18s}
+  .pp-btn:hover{opacity:.88}
+  .pp-card.sel .pp-btn{background:linear-gradient(120deg,var(--lav),var(--dark),var(--deep));box-shadow:0 10px 24px rgba(101,82,182,.38)}
+  @media(min-width:761px){.pp-price{flex-wrap:nowrap}.pp-price b{font-size:33px}.pp-price s{font-size:16px}}
+  .pp-dots{display:none}
+  .pp-hint{display:none}
+  @media(max-width:900px){.pp-track{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:760px){
+    .pp-toggle button{padding:9px 15px;font-size:15px}
+    .pp-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:26px -20px 4px;padding:16px 20px 14px;scroll-padding-inline:20px}
+    .pp-track::-webkit-scrollbar{display:none}
+    .pp-card{flex:0 0 82%;scroll-snap-align:start}
+    .pp-card:hover{transform:none}
+    .pp-dots{display:flex;justify-content:center;gap:7px;margin:8px 0 2px}
+    .pp-dots button{width:8px;height:8px;border:none;border-radius:999px;background:#D8D2F0;cursor:pointer;padding:0;transition:.2s}
+    .pp-dots button.on{width:24px;background:var(--dark)}
+    .pp-hint{display:block;text-align:center;color:var(--muted);font-size:13px;margin-top:6px}
+  }
   .card{background:#fff;border:1px solid #E7E3F7;border-radius:20px;padding:26px;margin:18px 0}
   .card h2{font-size:21px;margin-bottom:12px}
   label{display:block;font-weight:600;font-size:14px;margin:14px 0 5px}
@@ -166,7 +203,20 @@ const FALLBACK_PLANS = [
   { id:'course-hsc27', name_bn:'Course HSC 27', days:450, price_bdt:1499, plan_kind:'course', ai_daily_limit:20, billing_period:'course', tagline_bn:'মেডিকেল পরীক্ষা পর্যন্ত, AIসহ সবকিছু', sort_order:5, is_active:true },
   { id:'course-hsc28', name_bn:'Course HSC 28', days:800, price_bdt:1999, plan_kind:'course', ai_daily_limit:20, billing_period:'course', tagline_bn:'মেডিকেল পরীক্ষা পর্যন্ত, AIসহ সবকিছু', sort_order:6, is_active:true },
 ];
-let plans = FALLBACK_PLANS, selected = 'ai-monthly', user = null;
+let plans = FALLBACK_PLANS, selected = 'ai-monthly', user = null, billing = 'monthly';
+(function(){ /* landing page থেকে ?plan= / ?billing= এলে সেই প্যাকেজই বেছে থাকবে */
+  const q = new URLSearchParams(location.search);
+  const pid = q.get('plan');
+  const fp = FALLBACK_PLANS.find(p=>p.id===pid);
+  if(fp){ selected = fp.id; billing = fp.billing_period==='yearly' ? 'annual' : 'monthly'; }
+  if(q.get('billing')==='annual' || q.get('billing')==='monthly') billing = q.get('billing');
+  const cur = FALLBACK_PLANS.find(p=>p.id===selected);
+  if(cur && cur.billing_period!=='course'){
+    const want = billing==='annual' ? 'yearly' : 'monthly';
+    const alt = FALLBACK_PLANS.find(p=>p.plan_kind===cur.plan_kind && p.billing_period===want);
+    if(alt) selected = alt.id;
+  }
+})();
 
 function showMsg(id, text, kind){ const m=$(id); m.textContent=text; m.className='msg '+kind; }
 function bnDate(iso){ return iso ? new Date(iso).toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'}) : ''; }
@@ -177,41 +227,122 @@ async function loadPlans(){
     const { data, error } = await sb.from('premium_plans').select('*').eq('is_active', true).order('sort_order');
     if(!error && data && data.length && data.some(p=>p.plan_kind)) plans = data;
   }catch(e){/* schema not run yet: fallback prices */}
-  if(!plans.find(p=>p.id===selected)) selected = (plans.find(p=>p.plan_kind==='ai')||plans[0]).id;
+  if(!plans.find(p=>p.id===selected)) selected = (plans.find(p=>p.plan_kind==='ai' && periodOf(p)===(billing==='annual'?'yearly':'monthly'))||plans.find(p=>p.plan_kind==='ai')||plans[0]).id;
   renderPlans();
 }
-const GROUPS = [
-  { kind:'basic', title:'Basic প্যাকেজ', sub:'AI ছাড়া — যারা শুধু আনলিমিটেড প্র্যাকটিস চান' },
-  { kind:'ai', title:'AI প্যাকেজ', sub:'BioMedi AI শিক্ষকসহ — দিনে ২০টা AI প্রশ্ন' },
-  { kind:'course', title:'Course প্যাকেজ', sub:'ব্যাচ অনুযায়ী — মেডিকেল পরীক্ষা পর্যন্ত, AIসহ সবকিছু' },
-];
+function periodOf(p){ return p.billing_period || ((p.plan_kind||'ai')==='course' ? 'course' : (Number(p.days)>60 ? 'yearly' : 'monthly')); }
+function fmt(n){ return '৳' + Number(n).toLocaleString('en-US'); }
+const PP_ICONS = {
+  basic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/></svg>',
+  ai:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.7 4.8L17.5 9.5l-4.8 1.7L11 16l-1.7-4.8L4.5 9.5l4.8-1.7z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>',
+  course:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v5"/></svg>',
+};
+function shortName(p){
+  const kind = p.plan_kind || 'ai';
+  if(kind==='basic') return 'Basic';
+  if(kind==='ai') return 'AI';
+  return /28/.test(p.name_bn||p.id) ? 'Course HSC 28' : 'Course HSC 27';
+}
+function cardClass(p){
+  const kind = p.plan_kind || 'ai';
+  if(kind==='course') return /28/.test(p.name_bn||p.id) ? 'pp-course28' : 'pp-course27';
+  return 'pp-'+kind;
+}
 function planFeatures(p){
-  const ai = Number(p.ai_daily_limit)||3;
-  return '<ul><li>ব্যাখ্যা আনলিমিটেড</li><li>মডেল টেস্ট আনলিমিটেড</li><li>BioMedi AI দিনে '+ai+'টা প্রশ্ন</li></ul>';
+  const ai = Number(p.ai_daily_limit)||3, kind = p.plan_kind||'ai';
+  const feats = kind==='course'
+    ? ['মেডিকেল পরীক্ষা পর্যন্ত পুরো মেয়াদ','ব্যাখ্যা + মডেল টেস্ট আনলিমিটেড','BioMedi AI দিনে '+ai+'টা প্রশ্ন','সব প্রিমিয়াম সুবিধা']
+    : ['ব্যাখ্যা আনলিমিটেড','মডেল টেস্ট আনলিমিটেড','২৭,৫০০+ MCQ — সব বিষয়','BioMedi AI দিনে '+ai+'টা প্রশ্ন'];
+  return '<ul class="pp-feats">'+feats.map(f=>'<li>'+f+'</li>').join('')+'</ul>';
+}
+function visiblePlans(){
+  const want = billing==='annual' ? 'yearly' : 'monthly';
+  return plans.filter(p=> periodOf(p)==='course' || periodOf(p)===want)
+              .sort((a,b)=>(a.sort_order||0)-(b.sort_order||0));
+}
+function savePct(kind){ /* বার্ষিক সাশ্রয়: মাসিক দাম × ১২-এর তুলনায়, দাম থেকেই হিসাব */
+  const m = plans.find(p=>(p.plan_kind||'ai')===kind && periodOf(p)==='monthly');
+  const y = plans.find(p=>(p.plan_kind||'ai')===kind && periodOf(p)==='yearly');
+  if(!m || !y) return 0;
+  return Math.round((1 - Number(y.price_bdt)/(Number(m.price_bdt)*12)) * 100);
+}
+function priceHtml(p){
+  const per = periodOf(p);
+  if(per==='yearly'){
+    const m = plans.find(x=>(x.plan_kind||'ai')===(p.plan_kind||'ai') && periodOf(x)==='monthly');
+    const struck = m ? Number(m.price_bdt)*12 : 0;
+    const pct = struck ? Math.round((1 - Number(p.price_bdt)/struck) * 100) : 0;
+    return '<div class="pp-price">'+(struck?'<s>'+fmt(struck)+'</s>':'')+'<b>'+fmt(p.price_bdt)+'</b><span class="pp-per">/বছর</span></div>'
+      + (pct>0 ? '<span class="pp-badge">'+pct+'% সাশ্রয়</span>' : '')
+      + '<p class="pp-note">মাসে মাত্র '+fmt(Math.round(Number(p.price_bdt)/12))+' করে</p>';
+  }
+  if(per==='course')
+    return '<div class="pp-price"><b>'+fmt(p.price_bdt)+'</b><span class="pp-per">একবারে</span></div>'
+      + '<p class="pp-note">মেডিকেল পরীক্ষা পর্যন্ত · AIসহ সবকিছু</p>';
+  return '<div class="pp-price"><b>'+fmt(p.price_bdt)+'</b><span class="pp-per">/মাস</span></div>'
+    + '<p class="pp-note">প্রতি মাসে নবায়ন</p>';
 }
 function renderPlans(){
-  $('plans').innerHTML = GROUPS.map(g=>{
-    const gp = plans.filter(p=>(p.plan_kind||'ai')===g.kind);
-    if(!gp.length) return '';
-    return '<h2 class="group-title">'+g.title+'</h2><p class="group-sub">'+g.sub+'</p>'
-      + '<section class="plans" style="margin-top:12px">' + gp.map(p=>`
-    <div class="plan ${p.id===selected?'sel':''}" data-plan="${p.id}">
-      ${p.id==='ai-monthly'?'<span class="tag">সবচেয়ে জনপ্রিয়</span>':''}
-      <h3>${p.name_bn}</h3>
-      <div class="price">৳${Number(p.price_bdt).toLocaleString('bn-BD')}</div>
-      <div class="per">${p.billing_period==='monthly'?'প্রতি মাস':p.billing_period==='yearly'?'পুরো বছর':p.days+' দিনের প্যাকেজ'}</div>
-      ${p.tagline_bn?'<p class="muted" style="margin-top:6px">'+p.tagline_bn+'</p>':''}
+  const list = visiblePlans();
+  const bestSave = Math.max(savePct('basic'), savePct('ai'));
+  $('plans').innerHTML =
+    '<div class="pp-toggle" role="tablist" aria-label="বিলিং মেয়াদ">'
+    + '<button type="button" data-billing="monthly" class="'+(billing==='monthly'?'on':'')+'">Monthly <span>মাসিক</span></button>'
+    + '<button type="button" data-billing="annual" class="'+(billing==='annual'?'on':'')+'">Annual <span>বার্ষিক</span>'
+    + (bestSave>0 ? '<em class="pp-save">'+bestSave+'% সাশ্রয়</em>' : '') + '</button></div>'
+    + '<div class="pp-track" id="ppTrack">' + list.map(p=>`
+    <article class="pp-card ${cardClass(p)} ${p.id===selected?'sel':''}" data-plan="${p.id}">
+      ${(p.plan_kind||'ai')==='ai'?'<span class="pp-tag">সবচেয়ে জনপ্রিয়</span>':''}
+      <div class="pp-icon">${PP_ICONS[p.plan_kind||'ai']||PP_ICONS.ai}</div>
+      <h3>${shortName(p)}</h3>
+      <p class="pp-sub">${p.tagline_bn||''}</p>
+      ${priceHtml(p)}
       ${planFeatures(p)}
-    </div>`).join('') + '</section>';
-  }).join('');
-  document.querySelectorAll('.plan').forEach(el=>el.onclick=()=>{selected=el.dataset.plan;renderPlans();renderPay();});
+      <button type="button" class="pp-btn" data-select="${p.id}">${p.id===selected?'✓ বেছে নেওয়া হয়েছে':shortName(p)+' নিন'}</button>
+    </article>`).join('') + '</div>'
+    + '<div class="pp-dots" id="ppDots">' + list.map((p,i)=>'<button type="button" data-dot="'+i+'" aria-label="'+shortName(p)+'"></button>').join('') + '</div>'
+    + '<p class="pp-hint">পাশে টেনে সব প্যাকেজ দেখুন →</p>';
+  document.querySelectorAll('[data-billing]').forEach(b=>b.onclick=()=>{
+    if(billing===b.dataset.billing) return;
+    billing = b.dataset.billing;
+    const cur = selPlan(), want = billing==='annual' ? 'yearly' : 'monthly';
+    if(cur && periodOf(cur)!=='course'){
+      const alt = plans.find(p=>(p.plan_kind||'ai')===(cur.plan_kind||'ai') && periodOf(p)===want);
+      if(alt) selected = alt.id;
+    }
+    renderPlans();
+  });
+  document.querySelectorAll('.pp-card').forEach(el=>el.onclick=()=>{ selected=el.dataset.plan; renderPlans(); });
+  document.querySelectorAll('[data-select]').forEach(b=>b.onclick=(e)=>{
+    e.stopPropagation(); selected=b.dataset.select; renderPlans();
+    const target = user ? $('payCard') : $('loginCard');
+    target.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  const track = $('ppTrack'), dots = [...document.querySelectorAll('#ppDots button')];
+  const syncDots = ()=>{
+    if(!track || !track.children.length) return;
+    const w = track.children[0].offsetWidth + 14;
+    const idx = Math.max(0, Math.min(list.length-1, Math.round(track.scrollLeft / w)));
+    dots.forEach((d,i)=>d.classList.toggle('on', i===idx));
+  };
+  if(track){
+    track.addEventListener('scroll', syncDots, {passive:true});
+    dots.forEach(d=>d.onclick=()=>{
+      const card = track.children[Number(d.dataset.dot)];
+      if(card) track.scrollTo({left: card.offsetLeft - 20, behavior:'smooth'});
+    });
+    const selIdx = list.findIndex(p=>p.id===selected);
+    if(selIdx>0 && window.innerWidth<=760 && track.children[selIdx])
+      track.scrollLeft = track.children[selIdx].offsetLeft - 20;
+    syncDots();
+  }
   renderPay();
 }
 function selPlan(){ return plans.find(p=>p.id===selected) || plans[0]; }
 function renderPay(){
   const p = selPlan(); if(!p) return;
   $('selPlanName').textContent = p.name_bn;
-  $('selPlanPrice').textContent = '৳'+Number(p.price_bdt).toLocaleString('bn-BD');
+  $('selPlanPrice').textContent = fmt(p.price_bdt);
   const m = $('method').value;
   const num = m==='bkash' ? CONFIG.BKASH_NUMBER : CONFIG.NAGAD_NUMBER;
   const type = m==='bkash' ? CONFIG.BKASH_TYPE : CONFIG.NAGAD_TYPE;
@@ -220,7 +351,7 @@ function renderPay(){
     <p>নিচের ${name} নম্বরে <b>Send Money</b> করুন (${type}):</p>
     <p style="margin:8px 0"><span class="num">${num}</span>
       <button class="copy" onclick="navigator.clipboard.writeText('${num}');this.textContent='কপি হয়েছে'">কপি</button></p>
-    <p>পরিমাণ: <b>৳${Number(p.price_bdt).toLocaleString('bn-BD')}</b> · Reference-এ লিখুন: <b>BioMedi</b></p>
+    <p>পরিমাণ: <b>${fmt(p.price_bdt)}</b> · Reference-এ লিখুন: <b>BioMedi</b></p>
     <p class="muted">টাকা পাঠানোর পর SMS/অ্যাপে পাওয়া Transaction ID-টা নিচে বসান।</p>`;
 }
 $('method').onchange = renderPay;
