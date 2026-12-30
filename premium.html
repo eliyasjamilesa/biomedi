@@ -44,13 +44,12 @@
   .pp-basic{background:linear-gradient(165deg,#F4EFFF 0%,#FFF8F1 46%,#FFD9BE 100%)}
   .pp-ai{background:linear-gradient(165deg,#F6F2FF 0%,#E7DEFF 52%,#C7B4FF 100%)}
   .pp-course27{background:linear-gradient(165deg,#F2F8FF 0%,#E1F0FF 52%,#B7DCFF 100%)}
-  .pp-course28{background:linear-gradient(165deg,#F2FCF6 0%,#DFF7E9 52%,#AEE9C8 100%)}
   .pp-card.sel{border-color:var(--dark);box-shadow:0 0 0 2px var(--dark),0 18px 38px rgba(101,82,182,.24)}
   .pp-tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(120deg,var(--lav),var(--dark),var(--deep));color:#fff;font-size:12px;font-weight:700;padding:3px 14px;border-radius:999px;white-space:nowrap;z-index:2}
   .pp-icon{width:58px;height:58px;margin:2px auto 12px;border-radius:20px;background:rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(30,27,46,.08)}
   .pp-icon svg{width:30px;height:30px}
   .pp-basic .pp-icon{color:#E07B39}.pp-ai .pp-icon{color:var(--dark)}
-  .pp-course27 .pp-icon{color:#2B7CD3}.pp-course28 .pp-icon{color:#149A5F}
+  .pp-course27 .pp-icon{color:#2B7CD3}
   .pp-card h3{font-family:'Sora','Hind Siliguri',sans-serif;font-size:21px;line-height:1.3}
   .pp-sub{color:#5A5478;font-size:13.5px;min-height:40px;margin-top:3px}
   .pp-price{display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px}
@@ -323,8 +322,7 @@ const FALLBACK_PLANS = [
   { id:'basic-yearly', name_bn:'Basic বার্ষিক', days:365, price_bdt:999, plan_kind:'basic', ai_daily_limit:3, billing_period:'yearly', tagline_bn:'AI ছাড়া — পুরো বছর আনলিমিটেড', sort_order:2, is_active:true },
   { id:'ai-monthly', name_bn:'AI মাসিক', days:30, price_bdt:299, plan_kind:'ai', ai_daily_limit:20, billing_period:'monthly', tagline_bn:'AI শিক্ষকসহ — দিনে ২০টা AI প্রশ্ন', sort_order:3, is_active:true },
   { id:'ai-yearly', name_bn:'AI বার্ষিক', days:365, price_bdt:1999, plan_kind:'ai', ai_daily_limit:20, billing_period:'yearly', tagline_bn:'AI শিক্ষকসহ — পুরো বছর', sort_order:4, is_active:true },
-  { id:'course-hsc27', name_bn:'Course HSC 27', days:450, price_bdt:1499, plan_kind:'course', ai_daily_limit:20, billing_period:'course', tagline_bn:'মেডিকেল পরীক্ষা পর্যন্ত, AIসহ সবকিছু', sort_order:5, is_active:true },
-  { id:'course-hsc28', name_bn:'Course HSC 28', days:800, price_bdt:1999, plan_kind:'course', ai_daily_limit:20, billing_period:'course', tagline_bn:'মেডিকেল পরীক্ষা পর্যন্ত, AIসহ সবকিছু', sort_order:6, is_active:true },
+  { id:'course-hsc27', name_bn:'HSC 27-দের জন্য প্যাকেজ', days:450, price_bdt:1499, plan_kind:'course', ai_daily_limit:20, billing_period:'course', tagline_bn:'মেডিকেল পরীক্ষা পর্যন্ত, AIসহ সবকিছু', sort_order:5, is_active:true },
 ];
 let plans = FALLBACK_PLANS, selected = 'ai-monthly', user = null, billing = 'monthly';
 /* রিডিম কোড: appliedRedeem = বেছে নেওয়া প্ল্যানের ছাড় (সার্ভার থেকে যাচাই করা),
@@ -385,7 +383,7 @@ async function loadPlans(){
   if(!sb){ renderPlans(); return; }
   try{
     const { data, error } = await sb.from('premium_plans').select('*').eq('is_active', true).order('sort_order');
-    if(!error && data && data.length && data.some(p=>p.plan_kind)) plans = data;
+    if(!error && data && data.length && data.some(p=>p.plan_kind)) plans = data.filter(p=>p.id!=='course-hsc28');
   }catch(e){/* schema not run yet: fallback prices */}
   if(!plans.find(p=>p.id===selected)) selected = (plans.find(p=>p.plan_kind==='ai' && periodOf(p)===(billing==='annual'?'yearly':'monthly'))||plans.find(p=>p.plan_kind==='ai')||plans[0]).id;
   renderPlans();
@@ -401,11 +399,11 @@ function shortName(p){
   const kind = p.plan_kind || 'ai';
   if(kind==='basic') return 'Basic';
   if(kind==='ai') return 'AI';
-  return /28/.test(p.name_bn||p.id) ? 'Course HSC 28' : 'Course HSC 27';
+  return 'HSC 27-দের জন্য প্যাকেজ';
 }
 function cardClass(p){
   const kind = p.plan_kind || 'ai';
-  if(kind==='course') return /28/.test(p.name_bn||p.id) ? 'pp-course28' : 'pp-course27';
+  if(kind==='course') return 'pp-course27';
   return 'pp-'+kind;
 }
 function planFeatures(p){
@@ -705,7 +703,7 @@ async function refreshStatus(){
   premiumStatus = s;
   premiumPaid = s.access_kind==='paid';
   if(s.access_kind==='paid'){ chip.className='status-chip paid';
-    chip.textContent='✦ Premium'+(s.plan_kind?' ('+({basic:'Basic',ai:'AI',course:'Course'}[s.plan_kind]||s.plan_kind)+')':'');
+    chip.textContent='✦ Premium'+(s.plan_kind?' ('+({basic:'Basic',ai:'AI',course:'HSC 27 প্যাকেজ'}[s.plan_kind]||s.plan_kind)+')':'');
     note.textContent = s.expires_at ? 'মেয়াদ: '+bnDate(s.expires_at)+' পর্যন্ত' : 'আজীবন'; }
   else if(s.access_kind==='free_campaign'){ chip.className='status-chip paid'; chip.textContent='সবার জন্য ফ্রি চলছে'; note.textContent=''; }
   else { chip.className='status-chip'; chip.textContent='ফ্রি প্ল্যান'; note.textContent=''; }
@@ -817,7 +815,7 @@ function renderSuccess(){
   const box = $('successBox');
   const p = selPlan();
   const planLabel = (premiumStatus && premiumStatus.plan_kind)
-    ? ({basic:'Basic',ai:'AI',course:'Course'}[premiumStatus.plan_kind]||premiumStatus.plan_kind)
+    ? ({basic:'Basic',ai:'AI',course:'HSC 27 প্যাকেজ'}[premiumStatus.plan_kind]||premiumStatus.plan_kind)
     : (p ? p.name_bn : '');
   const expiry = (premiumStatus && premiumStatus.expires_at)
     ? 'মেয়াদ: '+bnDate(premiumStatus.expires_at)+' পর্যন্ত' : '';
