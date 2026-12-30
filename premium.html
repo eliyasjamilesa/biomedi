@@ -88,7 +88,6 @@
       <li>📖 ব্যাখ্যা দেখা — দিনে <b>১০টা</b> (একই প্রশ্ন আবার খুললে গণনা হবে না)</li>
       <li>📝 মডেল টেস্ট / সালের প্রশ্নের পরীক্ষা — দিনে <b>৫টা</b> (সালের প্রশ্ন শুধু দেখা ও প্র্যাকটিস ফ্রি)</li>
       <li>🤖 BioMedi AI প্রশ্ন — দিনে <b>৩টা</b></li>
-      <li>🎁 প্রথমবার <b>১৫ দিনের ফ্রি ট্রায়াল</b> — AIসহ সব প্রিমিয়াম ফিচার ফ্রি</li>
     </ul>
     <p class="muted" style="margin-top:8px">প্রিমিয়ামে ব্যাখ্যা আর মডেল টেস্ট <b>আনলিমিটেড</b>। AI প্যাকেজে AI প্রশ্ন দিনে <b>২০টা</b>, Basic প্যাকেজে AI দিনে ৩টাই থাকবে।</p>
   </section>
@@ -234,8 +233,6 @@ async function refreshStatus(){
   if(s.access_kind==='paid'){ chip.className='status-chip paid';
     chip.textContent='✦ Premium'+(s.plan_kind?' ('+({basic:'Basic',ai:'AI',course:'Course'}[s.plan_kind]||s.plan_kind)+')':'');
     note.textContent = s.expires_at ? 'মেয়াদ: '+bnDate(s.expires_at)+' পর্যন্ত' : 'আজীবন'; }
-  else if(s.access_kind==='trial'){ chip.className='status-chip paid'; chip.textContent='ফ্রি ট্রায়াল চলছে';
-    note.textContent = s.expires_at ? bnDate(s.expires_at)+' পর্যন্ত' : ''; }
   else if(s.access_kind==='free_campaign'){ chip.className='status-chip paid'; chip.textContent='সবার জন্য ফ্রি চলছে'; note.textContent=''; }
   else { chip.className='status-chip'; chip.textContent='ফ্রি প্ল্যান'; note.textContent=''; }
 }
