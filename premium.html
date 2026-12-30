@@ -102,6 +102,54 @@
   .muted{color:var(--muted);font-size:14px}
   footer{text-align:center;color:var(--muted);padding:34px 0 44px;font-size:14px}
   .hidden{display:none!important}
+  .redeem-row{display:flex;gap:10px}
+  .redeem-row input{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.5px}
+  .redeem-btn{flex:0 0 auto;border:1.5px solid var(--dark);background:#fff;color:var(--dark);border-radius:12px;padding:0 20px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}
+  .redeem-btn:hover{background:var(--soft)}
+  .redeem-btn:disabled{opacity:.55;cursor:wait}
+  .redeem-applied{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:#E6F6EE;color:var(--green);border-radius:12px;padding:12px 16px;margin-top:14px;font-weight:600}
+  .redeem-applied.show{display:flex}
+  .redeem-applied s{color:#7FA893}
+  .redeem-remove{margin-left:auto;border:none;background:transparent;color:var(--red);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:2px 4px}
+  @media(max-width:480px){.redeem-btn{padding:0 14px}}
+  .account-box{background:var(--soft);border:1.5px solid #DDD8F2;border-radius:16px;padding:16px 18px}
+  .account-box .acc-label{font-size:13px;font-weight:700;color:var(--muted)}
+  .account-box .acc-email{font-size:17px;font-weight:800;color:var(--deep);word-break:break-all;line-height:1.35}
+  .account-box .acc-warn{margin-top:10px;background:#FFF4DE;color:#8A5A00;border-radius:12px;padding:10px 14px;font-weight:600;font-size:14.5px}
+  .approval-banner{display:none;border-radius:16px;padding:16px 18px;margin-top:16px;font-weight:600}
+  .approval-banner.show{display:block}
+  .approval-banner.pending{background:#FFF4DE;color:#8A5A00;border:1.5px solid #F5D9A0}
+  .approval-banner.approved{background:#E6F6EE;color:var(--green);border:1.5px solid #B9E6CE}
+  .approval-banner b{font-size:17px}
+  /* ---- Multi-step checkout ---- */
+  .co-steps{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:30px 0 4px}
+  .co-step{display:flex;align-items:center;gap:7px;background:#fff;border:1.5px solid #E7E3F7;border-radius:999px;padding:7px 14px 7px 8px;font-weight:700;font-size:14.5px;color:var(--muted)}
+  .co-step .co-num{width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--dark);display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:800;flex:0 0 auto}
+  .co-step.on{background:linear-gradient(120deg,var(--lav),var(--dark),var(--deep));border-color:var(--dark);color:#fff;box-shadow:0 8px 20px rgba(101,82,182,.32)}
+  .co-step.on .co-num{background:rgba(255,255,255,.25);color:#fff}
+  .co-step.done{color:var(--deep);border-color:var(--lav)}
+  .co-step.done .co-num{background:var(--dark);color:#fff}
+  .co-arrow{color:var(--lav);font-weight:800}
+  @media(max-width:480px){.co-steps{flex-wrap:nowrap;gap:4px}.co-step{padding:5px 8px 5px 6px;font-size:12.5px;gap:4px;white-space:nowrap}.co-step .co-num{width:20px;height:20px;font-size:12px}.co-arrow{display:none}}
+  .co-next-summary{text-align:center;font-weight:700;color:var(--deep);margin-top:16px}
+  .back-btn{display:inline-block;margin-top:16px;border:none;background:transparent;color:var(--dark);font-family:inherit;font-size:15.5px;font-weight:700;cursor:pointer;padding:6px 2px}
+  .auth-tabs{display:flex;gap:4px;background:var(--soft);border-radius:999px;padding:5px;margin:14px 0 6px}
+  .auth-tabs button{flex:1;border:none;background:transparent;font-family:inherit;font-size:16px;font-weight:700;color:var(--muted);padding:10px;border-radius:999px;cursor:pointer;transition:.18s}
+  .auth-tabs button.on{background:linear-gradient(120deg,var(--lav),var(--dark),var(--deep));color:#fff;box-shadow:0 8px 20px rgba(101,82,182,.3)}
+  .summary-box{background:#FBFAFF;border:1.5px solid #E7E3F7;border-radius:16px;padding:16px 18px;margin-top:12px}
+  .summary-box .sum-row{display:flex;justify-content:space-between;gap:14px;padding:5px 0;font-size:15.5px}
+  .summary-box .sum-row b{text-align:right;white-space:nowrap}
+  .summary-box .sum-row span{min-width:0}
+  .summary-box .sum-disc{color:var(--green);font-weight:700}
+  .summary-box .sum-total{border-top:1.5px dashed #DDD8F2;margin-top:8px;padding-top:11px;font-size:17px;font-weight:800;color:var(--deep)}
+  .pay-divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:700;font-size:14px;margin:24px 0 4px}
+  .pay-divider::before,.pay-divider::after{content:"";flex:1;border-top:1.5px solid #E7E3F7}
+  .success-box{text-align:center;border-radius:18px;padding:28px 20px}
+  .success-box.pending{background:#FFF4DE;color:#8A5A00;border:1.5px solid #F5D9A0}
+  .success-box.approved{background:#E6F6EE;color:#0E6B43;border:1.5px solid #B9E6CE}
+  .success-box.verifying{background:var(--soft);color:var(--deep);border:1.5px solid #DDD8F2}
+  .success-box .big{font-size:21px;font-weight:800;line-height:1.45}
+  .success-box p{margin-top:10px;font-weight:600}
 </style>
 </head>
 <body>
@@ -112,9 +160,9 @@
     <h1>BioMedi <span class="grad">Premium</span></h1>
     <p>ওয়েবসাইট থেকে প্রিমিয়াম নিন, একই অ্যাকাউন্ট দিয়ে অ্যাপে লগইন করলেই প্রিমিয়াম আনলক হয়ে যাবে। আলাদা কিছু করতে হবে না।</p>
     <div class="steps">
-      <span class="step"><i>১.</i> অ্যাকাউন্টে লগইন</span>
-      <span class="step"><i>২.</i> প্ল্যান বেছে পেমেন্ট</span>
-      <span class="step"><i>৩.</i> Transaction ID দিন</span>
+      <span class="step"><i>১.</i> প্ল্যান বাছুন</span>
+      <span class="step"><i>২.</i> অ্যাকাউন্ট</span>
+      <span class="step"><i>৩.</i> পেমেন্ট</span>
       <span class="step"><i>৪.</i> অ্যাপে আনলক</span>
     </div>
   </section>
@@ -129,31 +177,96 @@
     <p class="muted" style="margin-top:8px">প্রিমিয়ামে ব্যাখ্যা আর মডেল টেস্ট <b>আনলিমিটেড</b>। AI প্যাকেজে AI প্রশ্ন দিনে <b>২০টা</b>, Basic প্যাকেজে AI দিনে ৩টাই থাকবে।</p>
   </section>
 
-  <div id="plans"></div>
+  <!-- ===== Checkout: ধাপ ১ প্ল্যান → ২ অ্যাকাউন্ট → ৩ পেমেন্ট → ৪ সম্পন্ন ===== -->
+  <div class="co-steps" id="coSteps" aria-label="চেকআউটের ধাপ">
+    <span class="co-step" data-co-step="1"><span class="co-num">১</span>প্ল্যান</span><span class="co-arrow">→</span>
+    <span class="co-step" data-co-step="2"><span class="co-num">২</span>অ্যাকাউন্ট</span><span class="co-arrow">→</span>
+    <span class="co-step" data-co-step="3"><span class="co-num">৩</span>পেমেন্ট</span><span class="co-arrow">→</span>
+    <span class="co-step" data-co-step="4"><span class="co-num">৪</span>সম্পন্ন</span>
+  </div>
 
-  <!-- Login -->
-  <section class="card" id="loginCard">
-    <h2>আপনার BioMedi অ্যাকাউন্টে লগইন করুন</h2>
-    <p class="muted">অ্যাপে যে ইমেইল দিয়ে অ্যাকাউন্ট খুলেছেন, সেই একই ইমেইল ব্যবহার করুন।</p>
-    <label>ইমেইল</label>
-    <input id="email" type="email" autocomplete="email" placeholder="you@example.com" />
-    <label>পাসওয়ার্ড</label>
-    <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" />
-    <button class="btn" id="loginBtn">লগইন করুন</button>
+  <section id="stepPlan">
+    <div id="plans"></div>
+    <div class="card">
+      <label for="redeemCode" style="margin-top:0">রিডিম কোড (যদি থাকে)</label>
+      <div class="redeem-row">
+        <input id="redeemCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="কোড লিখুন" />
+        <button type="button" class="redeem-btn" id="redeemBtn">প্রয়োগ করুন</button>
+      </div>
+      <div class="msg" id="redeemMsg"></div>
+      <div class="redeem-applied" id="redeemApplied"></div>
+      <p class="co-next-summary" id="planNextSummary"></p>
+      <button class="btn" id="planNextBtn">পরের ধাপ →</button>
+    </div>
+  </section>
+
+  <!-- Step 2: Account (লগইন / নতুন অ্যাকাউন্ট) -->
+  <section class="card hidden" id="loginCard">
+    <h2>আপনার BioMedi অ্যাকাউন্ট</h2>
+    <p class="muted">প্রিমিয়াম এই অ্যাকাউন্টেই চালু হবে — অ্যাপে একই অ্যাকাউন্ট/ইমেইল দিয়ে লগইন করলেই Premium দেখতে পাবেন। অ্যাপে অ্যাকাউন্ট থাকলে সেই একই ইমেইল দিয়ে লগইন করুন, নতুন করে অ্যাকাউন্ট খুলবেন না।</p>
+    <div class="auth-tabs" role="tablist" aria-label="লগইন বা নতুন অ্যাকাউন্ট">
+      <button type="button" id="tabLogin" class="on">লগইন</button>
+      <button type="button" id="tabSignup">নতুন অ্যাকাউন্ট</button>
+    </div>
+
+    <div id="loginForm">
+      <label for="email">ইমেইল</label>
+      <input id="email" type="email" autocomplete="email" placeholder="you@example.com" />
+      <label for="password">পাসওয়ার্ড</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" />
+      <button class="btn" id="loginBtn">লগইন করে পেমেন্টে যান</button>
+      <div class="msg" id="loginMsg"></div>
+    </div>
+
+    <div id="signupForm" class="hidden">
+      <label for="suName">নাম</label>
+      <input id="suName" autocomplete="name" placeholder="আপনার পুরো নাম" />
+      <label for="suEmail">ইমেইল</label>
+      <input id="suEmail" type="email" autocomplete="email" placeholder="you@example.com" />
+      <label for="suPhone">মোবাইল নম্বর</label>
+      <input id="suPhone" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" />
+      <label for="suPass">পাসওয়ার্ড</label>
+      <input id="suPass" type="password" autocomplete="new-password" placeholder="কমপক্ষে ৬ অক্ষর" />
+      <label for="suPass2">পাসওয়ার্ড আবার</label>
+      <input id="suPass2" type="password" autocomplete="new-password" placeholder="আবার একই পাসওয়ার্ড" />
+      <button class="btn" id="signupBtn">অ্যাকাউন্ট খুলে পেমেন্টে যান</button>
+      <div class="msg" id="signupMsg"></div>
+    </div>
+
     <button class="btn btn-ghost" id="googleBtn">Google দিয়ে লগইন</button>
-    <div class="msg" id="loginMsg"></div>
+    <div class="msg" id="authMsg"></div>
+    <button type="button" class="back-btn" id="accountBackBtn">← প্ল্যানে ফিরুন</button>
   </section>
 
   <!-- Account + payment -->
   <section class="card hidden" id="payCard">
     <h2>আপনার অ্যাকাউন্ট</h2>
-    <p><span id="userEmail" style="font-weight:700"></span>
-       <button class="copy" id="logoutBtn" style="background:#fff;color:var(--dark);border:1.5px solid var(--lav)">লগআউট</button></p>
-    <p style="margin-top:10px">বর্তমান অবস্থা: <span class="status-chip" id="statusChip">যাচাই হচ্ছে…</span>
+    <div class="account-box">
+      <div style="display:flex;align-items:flex-start;gap:10px;justify-content:space-between">
+        <div style="min-width:0">
+          <div class="acc-label">লগইন করা অ্যাকাউন্ট</div>
+          <div class="acc-email" id="userEmail">—</div>
+        </div>
+        <button class="copy" id="logoutBtn" style="background:#fff;color:var(--dark);border:1.5px solid var(--lav);flex:0 0 auto;margin-left:0">লগআউট</button>
+      </div>
+      <p class="acc-warn">⚠️ অ্যাপে ঠিক এই একই অ্যাকাউন্ট/ইমেইল দিয়ে লগইন করতে হবে। অন্য অ্যাকাউন্টে লগইন করলে সেখানে Premium দেখাবে না।</p>
+    </div>
+    <p style="margin-top:14px">বর্তমান অবস্থা: <span class="status-chip" id="statusChip">যাচাই হচ্ছে…</span>
        <span class="muted" id="statusNote"></span></p>
+    <div class="approval-banner" id="approvalBanner" role="status"></div>
 
     <h2 style="margin-top:28px">পেমেন্ট করুন</h2>
-    <p>বেছে নেওয়া প্ল্যান: <b id="selPlanName">—</b> · <b id="selPlanPrice">—</b></p>
+    <div class="msg" id="paymentReturnMsg"></div>
+    <div class="summary-box" id="orderSummary"></div>
+
+    <div id="moneybagBox" class="hidden">
+      <label for="payPhone">মোবাইল নম্বর</label>
+      <input id="payPhone" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" />
+      <button class="btn" id="moneybagBtn">MoneyBag দিয়ে পেমেন্ট করুন (bKash/Nagad/Card)</button>
+      <div class="msg" id="moneybagMsg"></div>
+    </div>
+
+    <div class="pay-divider">বিকল্প: ম্যানুয়াল পেমেন্ট</div>
     <label>পেমেন্ট মাধ্যম</label>
     <select id="method">
       <option value="bkash">বিকাশ (bKash)</option>
@@ -168,6 +281,13 @@
     <button class="btn" id="submitBtn">পেমেন্ট জমা দিন</button>
     <div class="msg" id="payMsg"></div>
     <p class="muted" style="margin-top:12px">জমা দেওয়ার পর আমরা পেমেন্ট যাচাই করে প্রিমিয়াম চালু করে দেব। চালু হলে অ্যাপ খুললেই (বা অ্যাপ সামনে আনলেই) প্রিমিয়াম দেখতে পাবেন।</p>
+    <button type="button" class="back-btn" id="paymentBackBtn">← প্ল্যান বদলান</button>
+  </section>
+
+  <!-- Step 4: Success -->
+  <section class="card hidden" id="successCard">
+    <div class="success-box pending" id="successBox"></div>
+    <button type="button" class="back-btn" id="successBackBtn">← প্ল্যানে ফিরুন</button>
   </section>
 
   <section class="card hidden" id="ordersCard">
@@ -190,6 +310,9 @@ const CONFIG = {
   BKASH_TYPE: 'Personal',        // Personal / Agent / Merchant
   NAGAD_NUMBER: '01XXXXXXXXX',   // <-- নিজের নগদ নম্বর বসান
   NAGAD_TYPE: 'Personal',
+  // MoneyBag-এর keys বসানো ও create-payment ফাংশন চালু হলে এটা true করুন —
+  // তখনই MoneyBag পেমেন্ট বোতাম দেখা যাবে। false থাকলে শুধু ম্যানুয়াল পেমেন্ট।
+  MONEYBAG_ENABLED: false,
 };
 /* =================================================================== */
 
@@ -204,6 +327,37 @@ const FALLBACK_PLANS = [
   { id:'course-hsc28', name_bn:'Course HSC 28', days:800, price_bdt:1999, plan_kind:'course', ai_daily_limit:20, billing_period:'course', tagline_bn:'মেডিকেল পরীক্ষা পর্যন্ত, AIসহ সবকিছু', sort_order:6, is_active:true },
 ];
 let plans = FALLBACK_PLANS, selected = 'ai-monthly', user = null, billing = 'monthly';
+/* রিডিম কোড: appliedRedeem = বেছে নেওয়া প্ল্যানের ছাড় (সার্ভার থেকে যাচাই করা),
+   redeemByPlan = দৃশ্যমান যেসব প্ল্যানে কোডটি প্রযোজ্য তাদের ছাড়ের ম্যাপ।
+   ক্লায়েন্টের হিসাব কখনো সার্ভারে পাঠানো হয় না — অর্ডারে শুধু কোড যায়,
+   চূড়ান্ত টাকার পরিমাণ সার্ভারই হিসাব করে। */
+let appliedRedeem = null, redeemByPlan = {}, redeemCodeApplied = null, redeemSeq = 0;
+/* অর্ডার অনুমোদনের অবস্থা: pending থাকলে প্রতি ২০ সেকেন্ডে নিজে থেকে যাচাই,
+   অনুমোদন হলেই থেমে যাবে। */
+let premiumPaid = false, pendingOrder = null, pendingTimer = null, pollInFlight = false;
+/* চেকআউট ধাপ: ১ প্ল্যান → ২ অ্যাকাউন্ট → ৩ পেমেন্ট → ৪ সম্পন্ন */
+let coStep = 1, successMode = null, awaitingApproval = false, premiumStatus = null;
+let pendingRedeemCode = null, knownPhone = '', authActionPending = false, moneybagBusy = false;
+const DRAFT_KEY = 'biomedi_premium_checkout';
+let checkoutDraft = { resume:false };
+try{
+  const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+  if(d && Date.now() - (d.ts||0) < 60*60*1000) checkoutDraft = d;
+}catch(e){}
+function saveDraft(){
+  checkoutDraft = Object.assign({}, checkoutDraft, {
+    selected, billing,
+    redeem: redeemCodeApplied || pendingRedeemCode || (($('redeemCode')||{}).value||'').trim() || '',
+    ts: Date.now(),
+  });
+  try{ localStorage.setItem(DRAFT_KEY, JSON.stringify(checkoutDraft)); }catch(e){}
+}
+/* MoneyBag থেকে ফিরে এলে ?payment=success|cancel|fail&transaction_id=... */
+let paymentReturn = null;
+(function(){
+  const q = new URLSearchParams(location.search);
+  if(q.get('payment')) paymentReturn = { payment:q.get('payment'), transaction_id:q.get('transaction_id')||'' };
+})();
 (function(){ /* landing page থেকে ?plan= / ?billing= এলে সেই প্যাকেজই বেছে থাকবে */
   const q = new URLSearchParams(location.search);
   const pid = q.get('plan');
@@ -216,6 +370,12 @@ let plans = FALLBACK_PLANS, selected = 'ai-monthly', user = null, billing = 'mon
     const alt = FALLBACK_PLANS.find(p=>p.plan_kind===cur.plan_kind && p.billing_period===want);
     if(alt) selected = alt.id;
   }
+  /* Google লগইন থেকে ফিরে এলে আগের বেছে নেওয়া প্ল্যান/বিলিং/রিডিম কোড ফিরিয়ে আনি */
+  if(!pid && checkoutDraft.selected && FALLBACK_PLANS.find(p=>p.id===checkoutDraft.selected)){
+    selected = checkoutDraft.selected;
+    if(checkoutDraft.billing==='annual' || checkoutDraft.billing==='monthly') billing = checkoutDraft.billing;
+  }
+  if(checkoutDraft.redeem) pendingRedeemCode = String(checkoutDraft.redeem).trim() || null;
 })();
 
 function showMsg(id, text, kind){ const m=$(id); m.textContent=text; m.className='msg '+kind; }
@@ -266,8 +426,19 @@ function savePct(kind){ /* বার্ষিক সাশ্রয়: মা�
   if(!m || !y) return 0;
   return Math.round((1 - Number(y.price_bdt)/(Number(m.price_bdt)*12)) * 100);
 }
+function fmtPct(n){ const v = Number(n); return (Number.isInteger(v) ? v : v.toFixed(1).replace(/\.0$/,'')) + '%'; }
+function esc(t){ return String(t==null?'':t).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function priceHtml(p){
   const per = periodOf(p);
+  const rd = redeemByPlan[p.id];
+  if(rd){
+    const suffix = per==='yearly' ? '/বছর' : per==='course' ? 'একবারে' : '/মাস';
+    const note = per==='yearly' ? 'মাসে মাত্র '+fmt(Math.round(rd.final/12))+' করে'
+      : per==='course' ? 'মেডিকেল পরীক্ষা পর্যন্ত · AIসহ সবকিছু' : 'প্রতি মাসে নবায়ন';
+    return '<div class="pp-price"><s>'+fmt(rd.original)+'</s><b>'+fmt(rd.final)+'</b><span class="pp-per">'+suffix+'</span></div>'
+      + '<span class="pp-badge">রিডিম কোডে '+fmtPct(rd.percent)+' ছাড়</span>'
+      + '<p class="pp-note">'+note+'</p>';
+  }
   if(per==='yearly'){
     const m = plans.find(x=>(x.plan_kind||'ai')===(p.plan_kind||'ai') && periodOf(x)==='monthly');
     const struck = m ? Number(m.price_bdt)*12 : 0;
@@ -310,13 +481,18 @@ function renderPlans(){
       const alt = plans.find(p=>(p.plan_kind||'ai')===(cur.plan_kind||'ai') && periodOf(p)===want);
       if(alt) selected = alt.id;
     }
-    renderPlans();
+    renderPlans(); revalidateRedeem(); saveDraft();
   });
-  document.querySelectorAll('.pp-card').forEach(el=>el.onclick=()=>{ selected=el.dataset.plan; renderPlans(); });
+  document.querySelectorAll('.pp-card').forEach(el=>el.onclick=()=>{
+    if(selected===el.dataset.plan) return;
+    selected=el.dataset.plan; renderPlans(); revalidateRedeem(); saveDraft();
+  });
   document.querySelectorAll('[data-select]').forEach(b=>b.onclick=(e)=>{
-    e.stopPropagation(); selected=b.dataset.select; renderPlans();
-    const target = user ? $('payCard') : $('loginCard');
-    target.scrollIntoView({behavior:'smooth', block:'start'});
+    e.stopPropagation();
+    const changed = selected!==b.dataset.select;
+    selected=b.dataset.select; renderPlans(); saveDraft();
+    if(changed) revalidateRedeem();
+    advanceFromPlan();
   });
   const track = $('ppTrack'), dots = [...document.querySelectorAll('#ppDots button')];
   const syncDots = ()=>{
@@ -339,10 +515,22 @@ function renderPlans(){
   renderPay();
 }
 function selPlan(){ return plans.find(p=>p.id===selected) || plans[0]; }
+function redeemForSelected(){
+  return (appliedRedeem && appliedRedeem.plan_id===selected) ? appliedRedeem : null;
+}
 function renderPay(){
   const p = selPlan(); if(!p) return;
-  $('selPlanName').textContent = p.name_bn;
-  $('selPlanPrice').textContent = fmt(p.price_bdt);
+  const rd = redeemForSelected();
+  const payAmount = rd ? rd.final : Number(p.price_bdt);
+  $('orderSummary').innerHTML =
+    '<div class="sum-row"><span>প্ল্যান</span><b>'+esc(p.name_bn)+'</b></div>'
+    + '<div class="sum-row"><span>মূল্য</span><b>'+fmt(rd ? rd.original : p.price_bdt)+'</b></div>'
+    + (rd ? '<div class="sum-row sum-disc"><span>রিডিম কোড '+esc(rd.code)+' ('+fmtPct(rd.percent)+' ছাড়)</span><b>−'+fmt(rd.original-rd.final)+'</b></div>' : '')
+    + '<div class="sum-row sum-total"><span>সর্বমোট</span><b>'+fmt(payAmount)+'</b></div>';
+  $('planNextSummary').textContent = 'বেছে নেওয়া: '+p.name_bn+' · '+fmt(payAmount)
+    + (rd ? ' (রিডিম কোডে '+fmtPct(rd.percent)+' ছাড়সহ)' : '');
+  if(knownPhone && !$('payPhone').value) $('payPhone').value = knownPhone;
+  renderMoneyBagVisibility();
   const m = $('method').value;
   const num = m==='bkash' ? CONFIG.BKASH_NUMBER : CONFIG.NAGAD_NUMBER;
   const type = m==='bkash' ? CONFIG.BKASH_TYPE : CONFIG.NAGAD_TYPE;
@@ -351,75 +539,574 @@ function renderPay(){
     <p>নিচের ${name} নম্বরে <b>Send Money</b> করুন (${type}):</p>
     <p style="margin:8px 0"><span class="num">${num}</span>
       <button class="copy" onclick="navigator.clipboard.writeText('${num}');this.textContent='কপি হয়েছে'">কপি</button></p>
-    <p>পরিমাণ: <b>${fmt(p.price_bdt)}</b> · Reference-এ লিখুন: <b>BioMedi</b></p>
+    <p>পরিমাণ: <b>${fmt(payAmount)}</b>${rd ? ' <s style="color:#9A94B5">'+fmt(rd.original)+'</s> <span style="color:var(--green);font-weight:700">রিডিম কোডে '+fmtPct(rd.percent)+' ছাড়</span>' : ''} · Reference-এ লিখুন: <b>BioMedi</b></p>
     <p class="muted">টাকা পাঠানোর পর SMS/অ্যাপে পাওয়া Transaction ID-টা নিচে বসান।</p>`;
 }
 $('method').onchange = renderPay;
 
+const REDEEM_REASON_MSG = {
+  invalid: 'এই রিডিম কোডটি সঠিক নয়। কোডটি মিলিয়ে আবার চেষ্টা করুন।',
+  expired: 'এই রিডিম কোডটির মেয়াদ শেষ হয়ে গেছে।',
+  exhausted: 'এই রিডিম কোডটির ব্যবহারের সীমা শেষ হয়ে গেছে।',
+  already_used: 'এই রিডিম কোডটি আপনি আগেই ব্যবহার করেছেন।',
+  not_for_plan: 'এই রিডিম কোডটি বেছে নেওয়া প্ল্যানে প্রযোজ্য নয়। যেসব প্ল্যানে প্রযোজ্য, সেগুলোর কার্ডে ছাড়ের দাম দেখতে পাবেন।',
+};
+function redeemReasonMsg(reason){ return REDEEM_REASON_MSG[reason] || 'রিডিম কোডটি প্রয়োগ করা যায়নি। আবার চেষ্টা করুন।'; }
+function renderRedeemApplied(){
+  const box = $('redeemApplied');
+  if(!redeemCodeApplied){ box.className='redeem-applied'; box.innerHTML=''; return; }
+  const rd = redeemForSelected();
+  box.className = 'redeem-applied show';
+  box.innerHTML = (rd
+      ? '<span>✓ <b>'+esc(rd.code)+'</b> প্রয়োগ হয়েছে — <s>'+fmt(rd.original)+'</s> '
+        +fmtPct(rd.percent)+' ছাড়ে এখন <b>'+fmt(rd.final)+'</b></span>'
+      : '<span>কোড <b>'+esc(redeemCodeApplied)+'</b> রাখা আছে — বেছে নেওয়া প্ল্যানে এটি প্রযোজ্য নয়, তাই এই প্ল্যানে পুরো দামই লাগবে।</span>')
+    + '<button type="button" class="redeem-remove" id="redeemRemoveBtn">কোড সরান</button>';
+  $('redeemRemoveBtn').onclick = ()=>clearRedeem(true);
+}
+function clearRedeem(announce){
+  redeemSeq++;
+  appliedRedeem = null; redeemByPlan = {}; redeemCodeApplied = null; pendingRedeemCode = null;
+  if($('redeemCode')) $('redeemCode').value = '';
+  renderRedeemApplied();
+  if(announce) showMsg('redeemMsg','রিডিম কোড সরানো হয়েছে।','info');
+  renderPlans(); saveDraft();
+}
+async function applyRedeemCode(code){
+  code = String(code||'').trim();
+  if(!code){ showMsg('redeemMsg','রিডিম কোড লিখুন।','err'); return; }
+  if(!sb){ showMsg('redeemMsg','সার্ভিস লোড হয়নি, পেজটা আবার লোড করুন।','err'); return; }
+  if(!user){ /* অতিথি অবস্থায় কোড রেখে দিই — লগইনের পর যাচাই হয়ে ছাড় বসবে */
+    pendingRedeemCode = code; saveDraft();
+    showMsg('redeemMsg','কোডটি রাখা হলো ✓ অ্যাকাউন্ট ধাপে লগইন/নতুন অ্যাকাউন্টের পর কোডটি যাচাই করে ছাড় প্রয়োগ হবে।','info');
+    return;
+  }
+  pendingRedeemCode = null;
+  const seq = ++redeemSeq;
+  const btn = $('redeemBtn');
+  btn.disabled = true; btn.textContent = 'যাচাই হচ্ছে…';
+  /* দৃশ্যমান সব প্ল্যানের জন্য যাচাই — কোন প্ল্যানে কোডটি প্রযোজ্য তা জানতে,
+     যাতে প্রযোজ্য প্রতিটি কার্ডেই ছাড়ের দাম দেখানো যায়। */
+  const ids = [...new Set([...visiblePlans().map(p=>p.id), selected])];
+  let results;
+  try{
+    results = await Promise.all(ids.map(async (pid)=>{
+      const { data, error } = await sb.rpc('validate_redeem_code', { p_code: code, p_plan_id: pid });
+      return { pid, row: (!error && data && data.length) ? data[0] : null, error };
+    }));
+  }catch(e){ results = ids.map(pid=>({ pid, row:null, error:e })); }
+  btn.disabled = false; btn.textContent = 'প্রয়োগ করুন';
+  if(seq !== redeemSeq) return; /* এর মধ্যে কোড সরানো/বদলানো হয়েছে */
+  const sel = results.find(r=>r.pid===selected);
+  if(!sel || (sel.error && !sel.row)){
+    showMsg('redeemMsg','কোড যাচাই করা যায়নি, আবার চেষ্টা করুন।','err');
+    return;
+  }
+  const validRows = results.filter(r=>r.row && r.row.valid);
+  if(!validRows.length){
+    const reason = sel.row ? sel.row.reason : null;
+    if(reason === 'not_for_plan'){
+      /* কোডটি আছে, কিন্তু দৃশ্যমান কোনো প্ল্যানেই নয় (অন্য মেয়াদের প্ল্যানে হতে পারে) — রেখে দিন */
+      redeemCodeApplied = code; appliedRedeem = null; redeemByPlan = {};
+      renderPlans(); renderRedeemApplied();
+      showMsg('redeemMsg', redeemReasonMsg(reason), 'err');
+    }else{
+      appliedRedeem = null; redeemByPlan = {}; redeemCodeApplied = null;
+      renderPlans(); renderRedeemApplied();
+      showMsg('redeemMsg', redeemReasonMsg(reason), 'err');
+    }
+    return;
+  }
+  redeemCodeApplied = code;
+  redeemByPlan = {};
+  validRows.forEach(r=>{
+    redeemByPlan[r.pid] = {
+      percent: Number(r.row.percent_off),
+      original: Number(r.row.original_amount),
+      final: Number(r.row.final_amount),
+    };
+  });
+  if(sel.row && sel.row.valid){
+    appliedRedeem = {
+      code, percent: Number(sel.row.percent_off),
+      final: Number(sel.row.final_amount), original: Number(sel.row.original_amount),
+      plan_id: sel.row.plan_id || selected,
+    };
+    renderPlans(); renderRedeemApplied(); saveDraft(); /* সফল বার্তা + সরানোর বোতাম applied বক্সেই */
+    $('redeemMsg').className='msg'; $('redeemMsg').textContent='';
+  }else{
+    appliedRedeem = null;
+    renderPlans(); renderRedeemApplied();
+    showMsg('redeemMsg', redeemReasonMsg(sel.row ? sel.row.reason : 'not_for_plan'), 'err');
+  }
+}
+async function revalidateRedeem(){
+  if(!redeemCodeApplied || !user) return;
+  await applyRedeemCode(redeemCodeApplied);
+}
+$('redeemBtn').onclick = ()=>applyRedeemCode($('redeemCode').value);
+$('redeemCode').addEventListener('keydown', (e)=>{
+  if(e.key==='Enter'){ e.preventDefault(); applyRedeemCode($('redeemCode').value); }
+});
+
+function updateApprovalBanner(){
+  const banner = $('approvalBanner');
+  if(!user){ banner.className='approval-banner'; banner.innerHTML=''; stopPendingPolling(); return; }
+  if(premiumPaid){
+    banner.className = 'approval-banner show approved';
+    banner.innerHTML = '<b>✅ Premium সক্রিয় আছে</b><br>অ্যাপে এই একই অ্যাকাউন্ট দিয়ে লগইন করলেই Premium দেখতে পাবেন।';
+    stopPendingPolling();
+    if(awaitingApproval){ /* যাচাই চলছিল, এখন চালু — সম্পন্ন ধাপে সফল বার্তা */
+      awaitingApproval = false; successMode = 'approved'; renderSuccess();
+      if(coStep !== 4) goStep(4);
+    }
+    return;
+  }
+  if(pendingOrder){
+    const planName = (plans.find(p=>p.id===pendingOrder.plan_id)||{}).name_bn || pendingOrder.plan_id || '';
+    banner.className = 'approval-banner show pending';
+    banner.innerHTML = (pendingOrder.status==='approved'
+      ? '<b>✅ পেমেন্ট অনুমোদন হয়েছে — Premium চালু হচ্ছে…</b><br>'
+      : '<b>⏳ পেমেন্ট যাচাই চলছে — অনুমোদনের অপেক্ষায়</b><br>')
+      + esc(planName) + (pendingOrder.txn_id ? ' · TrxID: <b>'+esc(pendingOrder.txn_id)+'</b>' : '')
+      + '<br>আমরা যাচাই করে Premium চালু করে দেব। এই পেজটি প্রতি ২০ সেকেন্ডে নিজে থেকে অবস্থা যাচাই করছে — চালু হলেই এখানে দেখতে পাবেন। পেজ বন্ধ করে দিলেও অর্ডার থাকবে।';
+    startPendingPolling();
+    return;
+  }
+  if(awaitingApproval){ /* অর্ডার তালিকায় এখনো না এলেও যাচাই চালিয়ে যাই */
+    banner.className = 'approval-banner show pending';
+    banner.innerHTML = '<b>⏳ পেমেন্ট যাচাই চলছে — অনুমোদনের অপেক্ষায়</b><br>এই পেজটি প্রতি ২০ সেকেন্ডে নিজে থেকে অবস্থা যাচাই করছে — Premium চালু হলেই এখানে দেখতে পাবেন।';
+    startPendingPolling();
+    return;
+  }
+  banner.className = 'approval-banner'; banner.innerHTML = '';
+  stopPendingPolling();
+}
+function startPendingPolling(){
+  if(pendingTimer || !user) return;
+  pendingTimer = setInterval(async ()=>{
+    if(!user || premiumPaid || (!pendingOrder && !awaitingApproval)){ stopPendingPolling(); return; }
+    if(pollInFlight) return;
+    pollInFlight = true;
+    try{ await Promise.all([refreshStatus(), loadOrders()]); }
+    catch(e){/* নেটওয়ার্ক সমস্যা হলে পরের বার আবার চেষ্টা হবে */}
+    pollInFlight = false;
+  }, 20000);
+}
+function stopPendingPolling(){
+  if(pendingTimer){ clearInterval(pendingTimer); pendingTimer = null; }
+}
+
 async function refreshStatus(){
   const { data, error } = await sb.rpc('my_premium_status');
   const chip = $('statusChip'), note = $('statusNote');
-  if(error || !data || !data.length){ chip.textContent='ফ্রি প্ল্যান'; return; }
+  if(error || !data || !data.length){ chip.textContent='ফ্রি প্ল্যান'; premiumPaid=false; premiumStatus=null; updateApprovalBanner(); return; }
   const s = data[0];
+  premiumStatus = s;
+  premiumPaid = s.access_kind==='paid';
   if(s.access_kind==='paid'){ chip.className='status-chip paid';
     chip.textContent='✦ Premium'+(s.plan_kind?' ('+({basic:'Basic',ai:'AI',course:'Course'}[s.plan_kind]||s.plan_kind)+')':'');
     note.textContent = s.expires_at ? 'মেয়াদ: '+bnDate(s.expires_at)+' পর্যন্ত' : 'আজীবন'; }
   else if(s.access_kind==='free_campaign'){ chip.className='status-chip paid'; chip.textContent='সবার জন্য ফ্রি চলছে'; note.textContent=''; }
   else { chip.className='status-chip'; chip.textContent='ফ্রি প্ল্যান'; note.textContent=''; }
+  updateApprovalBanner();
 }
 async function loadOrders(){
-  const { data, error } = await sb.from('premium_orders')
-    .select('plan_id,amount_bdt,method,txn_id,status,created_at')
+  let { data, error } = await sb.from('premium_orders')
+    .select('plan_id,amount_bdt,method,txn_id,status,created_at,redeem_code,redeem_percent,original_amount_bdt')
     .order('created_at',{ascending:false}).limit(10);
-  if(error || !data || !data.length){ $('ordersCard').classList.add('hidden'); return; }
+  if(error){ /* রিডিম কলাম এখনো না থাকলে আগের মতোই দেখান */
+    ({ data, error } = await sb.from('premium_orders')
+      .select('plan_id,amount_bdt,method,txn_id,status,created_at')
+      .order('created_at',{ascending:false}).limit(10));
+  }
+  if(error || !data || !data.length){
+    pendingOrder = null; updateApprovalBanner();
+    $('ordersCard').classList.add('hidden'); return;
+  }
+  pendingOrder = data.find(o=>o.status==='pending')
+    || (!premiumPaid && data[0].status==='approved' ? data[0] : null);
+  updateApprovalBanner();
   $('ordersCard').classList.remove('hidden');
   const st = {pending:'⏳ যাচাই চলছে',approved:'✅ চালু হয়েছে',rejected:'❌ বাতিল',cancelled:'বাতিল'};
   $('orders').innerHTML = '<table><tr><th>তারিখ</th><th>প্ল্যান</th><th>টাকা</th><th>TrxID</th><th>অবস্থা</th></tr>'+
-    data.map(o=>`<tr><td>${bnDate(o.created_at)}</td><td>${(plans.find(p=>p.id===o.plan_id)||{}).name_bn||o.plan_id}</td>
-      <td>৳${Number(o.amount_bdt).toLocaleString('bn-BD')}</td><td>${o.txn_id||'—'}</td><td>${st[o.status]||o.status}</td></tr>`).join('')+'</table>';
+    data.map(o=>{
+      const hasDiscount = o.redeem_code || Number(o.redeem_percent)>0;
+      const amountCell = hasDiscount
+        ? (o.original_amount_bdt!=null ? '<s style="color:#9A94B5">৳'+Number(o.original_amount_bdt).toLocaleString('bn-BD')+'</s> ' : '')
+          + '৳'+Number(o.amount_bdt).toLocaleString('bn-BD')
+          + '<br><span class="muted">'+esc(o.redeem_code||'রিডিম কোড')
+          + (Number(o.redeem_percent)>0 ? ' · '+fmtPct(o.redeem_percent)+' ছাড়' : '')+'</span>'
+        : '৳'+Number(o.amount_bdt).toLocaleString('bn-BD');
+      return `<tr><td>${bnDate(o.created_at)}</td><td>${(plans.find(p=>p.id===o.plan_id)||{}).name_bn||o.plan_id}</td>
+      <td>${amountCell}</td><td>${esc(o.txn_id||'—')}</td><td>${st[o.status]||o.status}</td></tr>`;
+    }).join('')+'</table>';
 }
+/* ================= Multi-step checkout ================= */
+function goStep(n, scroll){
+  coStep = n;
+  $('stepPlan').classList.toggle('hidden', n!==1);
+  $('loginCard').classList.toggle('hidden', n!==2);
+  $('payCard').classList.toggle('hidden', n!==3);
+  $('successCard').classList.toggle('hidden', n!==4);
+  document.querySelectorAll('[data-co-step]').forEach(el=>{
+    const k = Number(el.dataset.coStep);
+    el.classList.toggle('on', k===n);
+    el.classList.toggle('done', k<n);
+    el.querySelector('.co-num').textContent = k<n ? '✓' : ['','১','২','৩','৪'][k];
+  });
+  if(n===3) renderPay();
+  if(n===4) renderSuccess();
+  if(scroll!==false) $('coSteps').scrollIntoView({behavior:'smooth', block:'start'});
+}
+async function advanceFromPlan(){
+  const typed = $('redeemCode').value.trim();
+  if(typed && typed !== redeemCodeApplied){
+    if(user){
+      await applyRedeemCode(typed);
+      if($('redeemMsg').className.indexOf('err')>=0) return; /* ভুল কোডের বার্তা এখানেই দেখুক */
+    }else { pendingRedeemCode = typed; saveDraft(); }
+  }
+  saveDraft();
+  goStep(user ? 3 : 2); /* লগইন থাকলে অ্যাকাউন্ট ধাপ বাদ */
+  if(!user && pendingRedeemCode)
+    showMsg('authMsg','রিডিম কোড ('+pendingRedeemCode+') রাখা আছে — লগইন/নতুন অ্যাকাউন্টের পর যাচাই হয়ে ছাড় প্রয়োগ হবে।','info');
+}
+$('planNextBtn').onclick = advanceFromPlan;
+$('accountBackBtn').onclick = ()=>goStep(1);
+$('paymentBackBtn').onclick = ()=>goStep(1);
+$('successBackBtn').onclick = ()=>goStep(1);
+
+function switchAuthTab(tab){
+  $('tabLogin').classList.toggle('on', tab==='login');
+  $('tabSignup').classList.toggle('on', tab==='signup');
+  $('loginForm').classList.toggle('hidden', tab!=='login');
+  $('signupForm').classList.toggle('hidden', tab!=='signup');
+}
+$('tabLogin').onclick = ()=>switchAuthTab('login');
+$('tabSignup').onclick = ()=>switchAuthTab('signup');
+
+function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+function validBdPhone(v){ return /^01\d{9}$/.test(String(v||'').replace(/[\s-]/g,'')); }
+function authErrorMsg(error, mode){
+  const m = String((error && error.message) || error || '');
+  if(/already registered|already exists|user already/i.test(m))
+    return 'এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট আছে। নতুন অ্যাকাউন্ট না খুলে লগইন করুন — অ্যাপে যে পাসওয়ার্ড দিয়েছিলেন সেটাই দিন।';
+  if(/email not confirmed|not confirmed/i.test(m))
+    return 'ইমেইল এখনো নিশ্চিত (confirm) করা হয়নি। আপনার ইমেইলে পাঠানো নিশ্চিতকরণ লিংকে ক্লিক করে তারপর লগইন করুন।';
+  if(/invalid login credentials/i.test(m))
+    return 'লগইন হয়নি: ইমেইল বা পাসওয়ার্ড মেলেনি। অ্যাপে যে ইমেইল/পাসওয়ার্ড ব্যবহার করেন, ঠিক সেটাই দিন। Google দিয়ে অ্যাকাউন্ট খুলে থাকলে নিচের Google বোতাম ব্যবহার করুন।';
+  if(/rate limit|too many/i.test(m))
+    return 'অনেকবার চেষ্টা করা হয়েছে। কিছুক্ষণ অপেক্ষা করে আবার চেষ্টা করুন।';
+  if(/password/i.test(m) && /least|weak|short|characters/i.test(m))
+    return 'পাসওয়ার্ডটি আরও শক্তিশালী করুন — কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।';
+  if(/invalid email|unable to validate|email address/i.test(m))
+    return 'ইমেইল ঠিকানাটি সঠিক মনে হচ্ছে না। মিলিয়ে আবার লিখুন।';
+  if(/fetch|network|failed to|timeout|offline|load failed/i.test(m))
+    return 'নেটওয়ার্ক সমস্যা হয়েছে। ইন্টারনেট সংযোগ ঠিক করে আবার চেষ্টা করুন।';
+  return (mode==='signup' ? 'অ্যাকাউন্ট খোলা যায়নি: ' : 'লগইন হয়নি: ') + (m || 'আবার চেষ্টা করুন।');
+}
+function alreadyRegistered(email){
+  switchAuthTab('login');
+  $('email').value = email;
+  showMsg('loginMsg','এই ইমেইল ('+email+') দিয়ে আগেই অ্যাকাউন্ট আছে — নতুন অ্যাকাউন্ট খোলার দরকার নেই। এখানে লগইন করুন, Premium এই অ্যাকাউন্টেই চালু হবে।','info');
+  $('password').focus();
+}
+
+function renderSuccess(){
+  const box = $('successBox');
+  const p = selPlan();
+  const planLabel = (premiumStatus && premiumStatus.plan_kind)
+    ? ({basic:'Basic',ai:'AI',course:'Course'}[premiumStatus.plan_kind]||premiumStatus.plan_kind)
+    : (p ? p.name_bn : '');
+  const expiry = (premiumStatus && premiumStatus.expires_at)
+    ? 'মেয়াদ: '+bnDate(premiumStatus.expires_at)+' পর্যন্ত' : '';
+  if(successMode==='approved'){
+    box.className = 'success-box approved';
+    box.innerHTML = '<div class="big">🎉 Premium চালু হয়েছে!</div>'
+      + '<p>অ্যাপ খুলুন, একই অ্যাকাউন্ট/ইমেইল দিয়ে লগইন থাকলেই Premium দেখতে পাবেন।</p>'
+      + (user && user.email ? '<p>অ্যাকাউন্ট: <b>'+esc(user.email)+'</b></p>' : '')
+      + (planLabel ? '<p>প্ল্যান: <b>'+esc(planLabel)+'</b>'+(expiry ? ' · '+esc(expiry) : '')+'</p>' : '');
+  }else if(successMode==='verifying'){
+    box.className = 'success-box verifying';
+    box.innerHTML = '<div class="big">⏳ পেমেন্ট যাচাই হচ্ছে…</div>'
+      + '<p>একটু অপেক্ষা করুন, পেজটি বন্ধ করবেন না। যাচাই শেষ হলেই এখানে ফলাফল দেখতে পাবেন।</p>';
+  }else{
+    box.className = 'success-box pending';
+    box.innerHTML = '<div class="big">⏳ পেমেন্ট যাচাই চলছে</div>'
+      + '<p>অনুমোদন হলে প্রিমিয়াম চালু হবে। অ্যাপে একই অ্যাকাউন্টে লগইন করে দেখুন।</p>'
+      + (user && user.email ? '<p>অ্যাকাউন্ট: <b>'+esc(user.email)+'</b></p>' : '')
+      + (p ? '<p>প্ল্যান: <b>'+esc(p.name_bn)+'</b></p>' : '')
+      + '<p>এই পেজটি প্রতি ২০ সেকেন্ডে নিজে থেকে অবস্থা যাচাই করছে — চালু হলেই এখানে সবুজ সফল বার্তা দেখতে পাবেন। পেজ বন্ধ করে দিলেও অর্ডার থাকবে।</p>';
+  }
+}
+
+function renderMoneyBagVisibility(){
+  $('moneybagBox').classList.toggle('hidden', CONFIG.MONEYBAG_ENABLED !== true);
+}
+async function createPaymentRequest(body){
+  const { data } = await sb.auth.getSession();
+  const token = data && data.session ? data.session.access_token : '';
+  const res = await fetch(CONFIG.SUPABASE_URL + '/functions/v1/create-payment', {
+    method:'POST',
+    headers:{
+      'apikey': CONFIG.SUPABASE_PUBLISHABLE_KEY,
+      'Authorization': 'Bearer ' + token,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(body),
+  });
+  let json = null;
+  try{ json = await res.json(); }catch(e){}
+  return { ok: res.ok, status: res.status, json: json || {} };
+}
+$('moneybagBtn').onclick = async ()=>{
+  if(moneybagBusy) return; /* ডাবল ক্লিক বন্ধ */
+  if(!user){ showMsg('moneybagMsg','আগে লগইন করুন, তারপর পেমেন্ট করুন।','err'); goStep(2); return; }
+  const phone = $('payPhone').value.trim().replace(/[\s-]/g,'');
+  if(!validBdPhone(phone)){
+    showMsg('moneybagMsg','সঠিক মোবাইল নম্বর দিন — 01 দিয়ে শুরু ১১ সংখ্যার নম্বর (যেমন 01XXXXXXXXX)।','err');
+    $('payPhone').focus(); return;
+  }
+  moneybagBusy = true;
+  const btn = $('moneybagBtn'), btnText = btn.textContent;
+  btn.disabled = true; btn.textContent = 'পেমেন্ট পেজ তৈরি হচ্ছে…';
+  const rd = redeemForSelected();
+  saveDraft();
+  try{
+    const r = await createPaymentRequest({
+      plan_id: selected,
+      redeem_code: rd ? rd.code : '',
+      phone,
+    });
+    if(r.json.checkout_url){ location.href = r.json.checkout_url; return; }
+    btn.disabled = false; btn.textContent = btnText; moneybagBusy = false;
+    if(r.json.error === 'moneybag_not_configured')
+      showMsg('moneybagMsg','MoneyBag পেমেন্ট এখনো চালু হয়নি। নিচের বিকল্প ম্যানুয়াল পেমেন্টে bKash/Nagad দিয়ে পেমেন্ট করুন।','err');
+    else
+      showMsg('moneybagMsg','MoneyBag পেমেন্ট শুরু করা যায়নি'+(r.json.error ? ' ('+r.json.error+')' : '')+'। আবার চেষ্টা করুন, অথবা নিচের বিকল্প ম্যানুয়াল পেমেন্টে bKash/Nagad দিয়ে পেমেন্ট করুন।','err');
+  }catch(e){
+    btn.disabled = false; btn.textContent = btnText; moneybagBusy = false;
+    showMsg('moneybagMsg','নেটওয়ার্ক সমস্যায় MoneyBag পেমেন্ট শুরু করা যায়নি। আবার চেষ্টা করুন, অথবা নিচের বিকল্প ম্যানুয়াল পেমেন্টে bKash/Nagad দিয়ে পেমেন্ট করুন।','err');
+  }
+};
+
+function cleanPaymentParams(){
+  const q = new URLSearchParams(location.search);
+  q.delete('payment'); q.delete('transaction_id');
+  const qs = q.toString();
+  history.replaceState(null, '', location.pathname + (qs ? '?'+qs : '') + location.hash);
+}
+async function processPaymentReturn(){
+  if(!paymentReturn) return;
+  const ret = paymentReturn;
+  if(ret.payment==='cancel' || ret.payment==='fail'){
+    paymentReturn = null; cleanPaymentParams();
+    const text = ret.payment==='cancel'
+      ? 'পেমেন্ট বাতিল করা হয়েছে — টাকা কাটা হয়নি। চাইলে আবার পেমেন্ট করুন, অথবা নিচের ম্যানুয়াল পেমেন্ট ব্যবহার করুন।'
+      : 'পেমেন্ট সফল হয়নি। আবার চেষ্টা করুন, অথবা নিচের ম্যানুয়াল পেমেন্টে bKash/Nagad দিয়ে পেমেন্ট করুন।';
+    if(user){ goStep(3); showMsg('paymentReturnMsg', text, 'err'); }
+    else { goStep(2); showMsg('authMsg', text + ' পেমেন্টের আগে লগইন করুন।', 'err'); }
+    return;
+  }
+  if(ret.payment==='success' && ret.transaction_id){
+    if(!user){ /* লগইনের পর যাচাই হবে — paymentReturn রেখে দিই */
+      goStep(2);
+      showMsg('authMsg','পেমেন্ট সম্পন্ন হয়েছে। যাচাই শেষ করতে যে অ্যাকাউন্টে Premium নিতে চান, সেটিতে লগইন করুন।','info');
+      return;
+    }
+    paymentReturn = null; cleanPaymentParams();
+    successMode = 'verifying'; goStep(4);
+    try{
+      const r = await createPaymentRequest({ action:'verify', transaction_id: ret.transaction_id });
+      if(r.json.status==='approved'){
+        awaitingApproval = true; successMode = 'approved'; renderSuccess();
+        await Promise.all([refreshStatus(), loadOrders()]);
+        if(!premiumPaid){ awaitingApproval = false; renderSuccess(); }
+      }else if(r.json.status==='pending'){
+        awaitingApproval = true; successMode = 'pending'; renderSuccess();
+        await Promise.all([refreshStatus(), loadOrders()]);
+        updateApprovalBanner(); startPendingPolling();
+      }else{
+        goStep(3);
+        showMsg('paymentReturnMsg','পেমেন্ট যাচাই করা যায়নি'+(r.json.error ? ' ('+r.json.error+')' : '')+'। টাকা কেটে গিয়ে থাকলে কিছুক্ষণ অপেক্ষা করে পেজটি আবার লোড করুন; না হলে নিচের ম্যানুয়াল পেমেন্ট ব্যবহার করুন।','err');
+      }
+    }catch(e){
+      goStep(3);
+      showMsg('paymentReturnMsg','নেটওয়ার্ক সমস্যায় পেমেন্ট যাচাই করা যায়নি। ইন্টারনেট ঠিক করে পেজটি আবার লোড করুন; প্রয়োজনে নিচের ম্যানুয়াল পেমেন্ট ব্যবহার করুন।','err');
+    }
+    return;
+  }
+  paymentReturn = null; cleanPaymentParams();
+}
+
 async function onUser(u){
+  const prevId = user && user.id, nextId = u && u.id;
+  if(prevId !== nextId){
+    if(prevId && nextId && redeemCodeApplied) clearRedeem(false); /* অন্য অ্যাকাউন্টে বদলালে আগের কোড নয় */
+    premiumPaid = false; premiumStatus = null; pendingOrder = null; stopPendingPolling();
+  }
   user = u;
-  $('loginCard').classList.toggle('hidden', !!u);
-  $('payCard').classList.toggle('hidden', !u);
-  if(u){ $('userEmail').textContent = u.email || ''; refreshStatus(); loadOrders(); }
+  if(!u){
+    updateApprovalBanner();
+    $('ordersCard').classList.add('hidden');
+    if(coStep > 1) goStep(2); /* লগআউট হলে অ্যাকাউন্ট ধাপে ফিরে যাই */
+    if(paymentReturn) processPaymentReturn();
+    return;
+  }
+  $('userEmail').textContent = u.email || '';
+  const meta = u.user_metadata || {};
+  if(meta.phone) knownPhone = String(meta.phone);
+  refreshStatus(); loadOrders();
+  if(paymentReturn){ processPaymentReturn(); return; }
+  const resume = checkoutDraft.resume === true;
+  if(authActionPending || resume || coStep===2){
+    authActionPending = false;
+    if(resume){ checkoutDraft.resume = false; saveDraft(); }
+    goStep(3);
+    if(pendingRedeemCode && !redeemCodeApplied){
+      const code = pendingRedeemCode;
+      $('redeemCode').value = code;
+      applyRedeemCode(code);
+    }
+  }
 }
 
 $('loginBtn').onclick = async ()=>{
-  $('loginBtn').disabled = true;
-  const { data, error } = await sb.auth.signInWithPassword({ email:$('email').value.trim(), password:$('password').value });
+  const email = $('email').value.trim(), password = $('password').value;
+  if(!validEmail(email)){ showMsg('loginMsg','সঠিক ইমেইল ঠিকানা লিখুন।','err'); $('email').focus(); return; }
+  if(!password){ showMsg('loginMsg','পাসওয়ার্ড লিখুন।','err'); $('password').focus(); return; }
+  if(!sb){ showMsg('loginMsg','লগইন সার্ভিস লোড হয়নি, পেজটা আবার লোড করুন।','err'); return; }
+  $('loginBtn').disabled = true; authActionPending = true;
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
   $('loginBtn').disabled = false;
-  if(error){ showMsg('loginMsg','লগইন হয়নি: ইমেইল/পাসওয়ার্ড মিলিয়ে আবার চেষ্টা করুন।','err'); return; }
+  if(error){ authActionPending = false; showMsg('loginMsg', authErrorMsg(error,'login'), 'err'); return; }
   onUser(data.user);
 };
+$('signupBtn').onclick = async ()=>{
+  const name = $('suName').value.trim(), email = $('suEmail').value.trim();
+  const phone = $('suPhone').value.trim().replace(/[\s-]/g,'');
+  const pass = $('suPass').value, pass2 = $('suPass2').value;
+  if(!name){ showMsg('signupMsg','আপনার নাম লিখুন।','err'); $('suName').focus(); return; }
+  if(!validEmail(email)){ showMsg('signupMsg','সঠিক ইমেইল ঠিকানা লিখুন।','err'); $('suEmail').focus(); return; }
+  if(!validBdPhone(phone)){ showMsg('signupMsg','সঠিক মোবাইল নম্বর দিন — 01 দিয়ে শুরু ১১ সংখ্যার নম্বর (যেমন 01XXXXXXXXX)।','err'); $('suPhone').focus(); return; }
+  if(pass.length < 6){ showMsg('signupMsg','পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।','err'); $('suPass').focus(); return; }
+  if(pass !== pass2){ showMsg('signupMsg','দুইবার দেওয়া পাসওয়ার্ড মেলেনি। আবার মিলিয়ে লিখুন।','err'); $('suPass2').focus(); return; }
+  if(!sb){ showMsg('signupMsg','সার্ভিস লোড হয়নি, পেজটা আবার লোড করুন।','err'); return; }
+  $('signupBtn').disabled = true; authActionPending = true;
+  const { data, error } = await sb.auth.signUp({
+    email, password: pass,
+    options:{
+      data:{ name, full_name:name, phone },
+      emailRedirectTo: location.origin + location.pathname,
+    },
+  });
+  $('signupBtn').disabled = false;
+  if(error){
+    authActionPending = false;
+    if(/already registered|already exists|user already/i.test(String(error.message||''))) alreadyRegistered(email);
+    else showMsg('signupMsg', authErrorMsg(error,'signup'), 'err');
+    return;
+  }
+  if(data.user && Array.isArray(data.user.identities) && data.user.identities.length===0){
+    authActionPending = false; alreadyRegistered(email); return;
+  }
+  knownPhone = phone;
+  if(data.session){ onUser(data.session.user); return; }
+  /* ইমেইল নিশ্চিতকরণ লাগবে — অ্যাকাউন্ট ধাপেই থাকি */
+  authActionPending = false;
+  switchAuthTab('login');
+  $('email').value = email;
+  showMsg('loginMsg','অ্যাকাউন্ট তৈরি হয়েছে ✓ এখন আপনার ইমেইলে পাঠানো নিশ্চিতকরণ (confirmation) লিংকে ক্লিক করুন, তারপর এখানে লগইন করে পেমেন্টে যান।','info');
+};
 $('googleBtn').onclick = async ()=>{
+  if(!sb){ showMsg('authMsg','লগইন সার্ভিস লোড হয়নি, পেজটা আবার লোড করুন।','err'); return; }
+  checkoutDraft.resume = true; saveDraft(); /* ফিরে এসে পেমেন্ট ধাপ থেকে শুরু হবে */
   const { error } = await sb.auth.signInWithOAuth({ provider:'google',
     options:{ redirectTo: location.origin + location.pathname } });
-  if(error) showMsg('loginMsg','Google লগইন শুরু করা যায়নি, ইমেইল দিয়ে চেষ্টা করুন।','err');
+  if(error){ checkoutDraft.resume = false; saveDraft();
+    showMsg('authMsg','Google লগইন শুরু করা যায়নি, ইমেইল দিয়ে চেষ্টা করুন।','err'); }
 };
-$('logoutBtn').onclick = async ()=>{ await sb.auth.signOut(); onUser(null); };
+$('logoutBtn').onclick = async ()=>{
+  authActionPending = false; awaitingApproval = false; successMode = null;
+  checkoutDraft.resume = false; saveDraft();
+  await sb.auth.signOut(); onUser(null);
+};
 
 $('submitBtn').onclick = async ()=>{
+  if($('submitBtn').disabled) return; /* ডাবল সাবমিট বন্ধ */
+  if(!user){ showMsg('payMsg','আগে আপনার BioMedi অ্যাকাউন্টে লগইন করুন, তারপর পেমেন্ট জমা দিন।','err'); return; }
   const txn = $('txn').value.trim().toUpperCase();
   const sender = $('sender').value.trim();
   if(!txn){ showMsg('payMsg','Transaction ID দিন। টাকা পাঠানোর পর SMS-এ TrxID পাবেন।','err'); return; }
-  $('submitBtn').disabled = true;
-  const { error } = await sb.from('premium_orders').insert({
+  const btn = $('submitBtn'), btnText = btn.textContent;
+  btn.disabled = true; btn.textContent = 'জমা দেওয়া হচ্ছে…';
+  const rd = redeemForSelected();
+  const order = {
     user_id: user.id, plan_id: selected, method: $('method').value,
     txn_id: txn, sender_number: sender,
-  });
-  $('submitBtn').disabled = false;
+  };
+  /* শুধু কোডটাই পাঠানো হয় — ছাড়ের হার/চূড়ান্ত পরিমাণ সার্ভার হিসাব করে।
+     কোডটি বেছে নেওয়া প্ল্যানে প্রযোজ্য না হলে পাঠানো হয় না (পুরো দামের অর্ডার)। */
+  if(rd) order.redeem_code = rd.code;
+  let error = null;
+  try{
+    ({ error } = await sb.from('premium_orders').insert(order));
+  }catch(e){ error = e; }
   if(error){
-    showMsg('payMsg', /duplicate|unique/i.test(error.message)
-      ? 'এই Transaction ID আগেই জমা দেওয়া হয়েছে।'
-      : 'জমা দেওয়া যায়নি, আবার চেষ্টা করুন। সমস্যা থাকলে ইমেইল করুন।', 'err');
+    btn.disabled = false; btn.textContent = btnText;
+    const m = String(error.message||error||'');
+    const redeemReason =
+        /already[_ ]used/i.test(m) ? 'already_used'
+      : /not[_ ]for[_ ]plan/i.test(m) ? 'not_for_plan'
+      : /exhausted|limit/i.test(m) ? 'exhausted'
+      : /expired/i.test(m) ? 'expired'
+      : /redeem/i.test(m) ? 'invalid'
+      : null;
+    if(redeemReason){
+      showMsg('payMsg', 'অর্ডার জমা হয়নি: '+redeemReasonMsg(redeemReason)+' দাম আবার যাচাই করে দেওয়া হলো — প্রয়োজনে নতুন পরিমাণে টাকা পাঠিয়ে আবার জমা দিন।', 'err');
+      await revalidateRedeem();
+    }else if(/duplicate|unique/i.test(m)){
+      showMsg('payMsg','অর্ডার জমা হয়নি: এই Transaction ID ('+txn+') আগেই জমা দেওয়া হয়েছে। একই TrxID দিয়ে আবার জমা দেওয়ার দরকার নেই — নিচে আপনার অর্ডারের অবস্থা দেখুন।','err');
+      loadOrders();
+    }else if(/row-level|permission|policy|jwt|unauthorized|not authenticated/i.test(m)){
+      showMsg('payMsg','অর্ডার জমা হয়নি: লগইন সেশন শেষ হয়ে গেছে মনে হচ্ছে। লগআউট করে আবার লগইন করে একই TrxID দিয়ে জমা দিন।','err');
+    }else if(/fetch|network|failed to|timeout|offline|load failed/i.test(m)){
+      showMsg('payMsg','অর্ডার জমা হয়নি: নেটওয়ার্ক সমস্যা হয়েছে। ইন্টারনেট সংযোগ ঠিক করে আবার চেষ্টা করুন। টাকা কেটে গিয়ে থাকলে একই TrxID দিয়েই আবার জমা দিন।','err');
+    }else{
+      showMsg('payMsg','অর্ডার জমা হয়নি: '+(m||'অজানা সমস্যা')+' — আবার চেষ্টা করুন, সমস্যা থাকলে ইমেইল করুন।','err');
+    }
+    return;
+  }
+  /* সফল বার্তার আগে সার্ভার থেকে অর্ডারের সারিটি পড়ে নিশ্চিত হই */
+  let verified = null;
+  try{
+    const { data } = await sb.from('premium_orders')
+      .select('plan_id,amount_bdt,method,txn_id,status,created_at')
+      .eq('user_id', user.id).eq('txn_id', txn)
+      .order('created_at',{ascending:false}).limit(1);
+    if(data && data.length) verified = data[0];
+  }catch(e){/* নিচে স্পষ্ট বার্তা দেওয়া হবে */}
+  btn.disabled = false; btn.textContent = btnText;
+  if(!verified){
+    showMsg('payMsg','অর্ডার জমা হয়েছে কিনা নিশ্চিত হওয়া যায়নি। আবার জমা দেওয়ার আগে নিচের অর্ডার তালিকায় এই TrxID ('+txn+') আছে কিনা দেখুন; না থাকলে একই TrxID দিয়ে আবার জমা দিন।','err');
+    loadOrders(); refreshStatus();
     return;
   }
   $('txn').value=''; $('sender').value='';
-  showMsg('payMsg','ধন্যবাদ! পেমেন্ট যাচাই চলছে। চালু হলে অ্যাপ খুললেই প্রিমিয়াম দেখতে পাবেন।','ok');
-  loadOrders();
+  if(rd) clearRedeem(false);
+  pendingOrder = verified.status==='pending' ? verified : pendingOrder;
+  awaitingApproval = true;
+  successMode = 'pending';
+  updateApprovalBanner();
+  goStep(4);
+  showMsg('payMsg','ধন্যবাদ! আপনার অর্ডার জমা হয়েছে (TrxID: '+txn+')। পেমেন্ট যাচাই চলছে — অনুমোদন হলেই এই পেজে ও অ্যাপে Premium সক্রিয় দেখতে পাবেন।','ok');
+  loadOrders(); refreshStatus();
 };
 
+if(pendingRedeemCode) $('redeemCode').value = pendingRedeemCode;
+renderMoneyBagVisibility();
+goStep(1, false);
 loadPlans();
 if(!sb){ showMsg('loginMsg','লগইন সার্ভিস লোড হয়নি, পেজটা আবার লোড করুন।','err'); }
 else sb.auth.getSession().then(({data})=>onUser(data.session ? data.session.user : null));
