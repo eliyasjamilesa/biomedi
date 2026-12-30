@@ -137,7 +137,7 @@ const CONFIG = {
 };
 /* =================================================================== */
 
-const sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_PUBLISHABLE_KEY);
+const sb = window.supabase ? window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_PUBLISHABLE_KEY) : null;
 const $ = (id) => document.getElementById(id);
 const FALLBACK_PLANS = [
   { id:'1month', name_bn:'১ মাস', days:30, price_bdt:199 },
@@ -150,6 +150,7 @@ function showMsg(id, text, kind){ const m=$(id); m.textContent=text; m.className
 function bnDate(iso){ return iso ? new Date(iso).toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'}) : ''; }
 
 async function loadPlans(){
+  if(!sb){ renderPlans(); return; }
   try{
     const { data, error } = await sb.from('premium_plans').select('*').order('sort_order');
     if(!error && data && data.length) plans = data;
@@ -251,8 +252,9 @@ $('submitBtn').onclick = async ()=>{
 };
 
 loadPlans();
-sb.auth.getSession().then(({data})=>onUser(data.session ? data.session.user : null));
-sb.auth.onAuthStateChange((_e, session)=>onUser(session ? session.user : null));
+if(!sb){ showMsg('loginMsg','লগইন সার্ভিস লোড হয়নি, পেজটা আবার লোড করুন।','err'); }
+else sb.auth.getSession().then(({data})=>onUser(data.session ? data.session.user : null));
+if(sb) sb.auth.onAuthStateChange((_e, session)=>onUser(session ? session.user : null));
 </script>
 </body>
 </html>
