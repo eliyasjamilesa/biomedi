@@ -261,15 +261,15 @@
     <div id="moneybagBox" class="hidden">
       <label for="payPhone">মোবাইল নম্বর</label>
       <input id="payPhone" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" />
-      <button class="btn" id="moneybagBtn">MoneyBag দিয়ে পেমেন্ট করুন (bKash/Nagad/Card)</button>
+      <button class="btn" id="moneybagBtn">MoneyBag দিয়ে পেমেন্ট করুন (bKash/Card)</button>
       <div class="msg" id="moneybagMsg"></div>
     </div>
 
+    <div id="manualBox">
     <div class="pay-divider">বিকল্প: ম্যানুয়াল পেমেন্ট</div>
     <label>পেমেন্ট মাধ্যম</label>
     <select id="method">
       <option value="bkash">বিকাশ (bKash)</option>
-      <option value="nagad">নগদ (Nagad)</option>
     </select>
     <div class="paybox" id="payBox"></div>
 
@@ -280,6 +280,8 @@
     <button class="btn" id="submitBtn">পেমেন্ট জমা দিন</button>
     <div class="msg" id="payMsg"></div>
     <p class="muted" style="margin-top:12px">জমা দেওয়ার পর আমরা পেমেন্ট যাচাই করে প্রিমিয়াম চালু করে দেব। চালু হলে অ্যাপ খুললেই (বা অ্যাপ সামনে আনলেই) প্রিমিয়াম দেখতে পাবেন।</p>
+    </div>
+    <div id="manualOff" class="msg info hidden">পেমেন্টের নম্বর এখনো বসানো হয়নি। নম্বর বসানো হলেই এখানে বিকাশে পেমেন্টের অপশন দেখা যাবে।</div>
     <button type="button" class="back-btn" id="paymentBackBtn">← প্ল্যান বদলান</button>
   </section>
 
@@ -301,14 +303,12 @@
 /* ================= OWNER CONFIG — এখানে বদলালেই হবে =================
    দাম বদলাতে Supabase Table Editor-এ premium_plans টেবিল বদলান
    (ওয়েবসাইট নিজে থেকেই নতুন দাম দেখাবে)। নিচের নম্বর দুটোতে
-   নিজের বিকাশ/নগদ নম্বর বসান।                                        */
+   নিজের বিকাশ নম্বর বসান।                                        */
 const CONFIG = {
   SUPABASE_URL: 'https://nzuwmxwmvvamuhxxshxg.supabase.co',
   SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_7hOtwutd8_VT1Pu1RpuL-A_pCYTYohV', // public-safe key
-  BKASH_NUMBER: '01XXXXXXXXX',   // <-- নিজের বিকাশ নম্বর বসান
+  BKASH_NUMBER: '01305525266',   // বিকাশ নম্বর
   BKASH_TYPE: 'Personal',        // Personal / Agent / Merchant
-  NAGAD_NUMBER: '01XXXXXXXXX',   // <-- নিজের নগদ নম্বর বসান
-  NAGAD_TYPE: 'Personal',
   // MoneyBag-এর keys বসানো ও create-payment ফাংশন চালু হলে এটা true করুন —
   // তখনই MoneyBag পেমেন্ট বোতাম দেখা যাবে। false থাকলে শুধু ম্যানুয়াল পেমেন্ট।
   MONEYBAG_ENABLED: false,
@@ -529,10 +529,9 @@ function renderPay(){
     + (rd ? ' (রিডিম কোডে '+fmtPct(rd.percent)+' ছাড়সহ)' : '');
   if(knownPhone && !$('payPhone').value) $('payPhone').value = knownPhone;
   renderMoneyBagVisibility();
-  const m = $('method').value;
-  const num = m==='bkash' ? CONFIG.BKASH_NUMBER : CONFIG.NAGAD_NUMBER;
-  const type = m==='bkash' ? CONFIG.BKASH_TYPE : CONFIG.NAGAD_TYPE;
-  const name = m==='bkash' ? 'বিকাশ' : 'নগদ';
+  const num = CONFIG.BKASH_NUMBER;
+  const type = CONFIG.BKASH_TYPE;
+  const name = 'বিকাশ';
   $('payBox').innerHTML = `
     <p>নিচের ${name} নম্বরে <b>Send Money</b> করুন (${type}):</p>
     <p style="margin:8px 0"><span class="num">${num}</span>
@@ -841,6 +840,9 @@ function renderSuccess(){
 
 function renderMoneyBagVisibility(){
   $('moneybagBox').classList.toggle('hidden', CONFIG.MONEYBAG_ENABLED !== true);
+  const manualReady = !/X/i.test(CONFIG.BKASH_NUMBER);
+  $('manualBox').classList.toggle('hidden', !manualReady);
+  $('manualOff').classList.toggle('hidden', manualReady || CONFIG.MONEYBAG_ENABLED === true);
 }
 async function createPaymentRequest(body){
   const { data } = await sb.auth.getSession();
@@ -880,12 +882,12 @@ $('moneybagBtn').onclick = async ()=>{
     if(r.json.checkout_url){ location.href = r.json.checkout_url; return; }
     btn.disabled = false; btn.textContent = btnText; moneybagBusy = false;
     if(r.json.error === 'moneybag_not_configured')
-      showMsg('moneybagMsg','MoneyBag পেমেন্ট এখনো চালু হয়নি। নিচের বিকল্প ম্যানুয়াল পেমেন্টে bKash/Nagad দিয়ে পেমেন্ট করুন।','err');
+      showMsg('moneybagMsg','MoneyBag পেমেন্ট এখনো চালু হয়নি। নিচের বিকল্প ম্যানুয়াল পেমেন্টে bKash দিয়ে পেমেন্ট করুন।','err');
     else
-      showMsg('moneybagMsg','MoneyBag পেমেন্ট শুরু করা যায়নি'+(r.json.error ? ' ('+r.json.error+')' : '')+'। আবার চেষ্টা করুন, অথবা নিচের বিকল্প ম্যানুয়াল পেমেন্টে bKash/Nagad দিয়ে পেমেন্ট করুন।','err');
+      showMsg('moneybagMsg','MoneyBag পেমেন্ট শুরু করা যায়নি'+(r.json.error ? ' ('+r.json.error+')' : '')+'। আবার চেষ্টা করুন, অথবা নিচের বিকল্প ম্যানুয়াল পেমেন্টে bKash দিয়ে পেমেন্ট করুন।','err');
   }catch(e){
     btn.disabled = false; btn.textContent = btnText; moneybagBusy = false;
-    showMsg('moneybagMsg','নেটওয়ার্ক সমস্যায় MoneyBag পেমেন্ট শুরু করা যায়নি। আবার চেষ্টা করুন, অথবা নিচের বিকল্প ম্যানুয়াল পেমেন্টে bKash/Nagad দিয়ে পেমেন্ট করুন।','err');
+    showMsg('moneybagMsg','নেটওয়ার্ক সমস্যায় MoneyBag পেমেন্ট শুরু করা যায়নি। আবার চেষ্টা করুন, অথবা নিচের বিকল্প ম্যানুয়াল পেমেন্টে bKash দিয়ে পেমেন্ট করুন।','err');
   }
 };
 
@@ -902,7 +904,7 @@ async function processPaymentReturn(){
     paymentReturn = null; cleanPaymentParams();
     const text = ret.payment==='cancel'
       ? 'পেমেন্ট বাতিল করা হয়েছে — টাকা কাটা হয়নি। চাইলে আবার পেমেন্ট করুন, অথবা নিচের ম্যানুয়াল পেমেন্ট ব্যবহার করুন।'
-      : 'পেমেন্ট সফল হয়নি। আবার চেষ্টা করুন, অথবা নিচের ম্যানুয়াল পেমেন্টে bKash/Nagad দিয়ে পেমেন্ট করুন।';
+      : 'পেমেন্ট সফল হয়নি। আবার চেষ্টা করুন, অথবা নিচের ম্যানুয়াল পেমেন্টে bKash দিয়ে পেমেন্ট করুন।';
     if(user){ goStep(3); showMsg('paymentReturnMsg', text, 'err'); }
     else { goStep(2); showMsg('authMsg', text + ' পেমেন্টের আগে লগইন করুন।', 'err'); }
     return;
